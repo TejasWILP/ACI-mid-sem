@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AIML ZG557 — Artificial & Computational Intelligence | Complete Study Guide</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --surface-2: #f0f4fa;
+    --text: #162033;
+    --text-muted: #526079;
+    --border: #dde4f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-soft: #e8f0fe;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --success: #0f766e;
+    --success-soft: #ccfbf1;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --header-h: 64px;
+    --sidebar-w: 274px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --surface-2: #18233c;
+    --text: #e6edf8;
+    --text-muted: #98a7c2;
+    --border: #253454;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --accent: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --success: #2dd4bf;
+    --success-soft: rgba(20, 184, 166, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15.5px;
+    padding-bottom: 76px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .brand { display: flex; flex-direction: column; min-width: 0; }
+  .brand-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--primary-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .search-wrap { flex: 1; max-width: 420px; margin-left: auto; position: relative; }
+  .search-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 0 38px 0 36px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); font-size: 14px; pointer-events: none;
+  }
+  .clear-search {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: none; background: transparent; color: var(--text-muted);
+    cursor: pointer; font-size: 16px; display: none; padding: 4px 6px;
+  }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 17px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .icon-btn:hover, .menu-btn:hover { border-color: var(--primary); }
+
+  /* Mobile horizontal pill nav */
+  .mobile-pills {
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .mobile-pills::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .15s; min-height: 38px;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Layout */
+  .layout { display: flex; max-width: 1360px; margin: 0 auto; }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed; top: var(--header-h); left: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--surface); border-right: 1px solid var(--border);
+    padding: 16px 12px 90px; overflow-y: auto; transform: translateX(-100%);
+    transition: transform .22s ease; z-index: 95;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop {
+    display: none; position: fixed; inset: var(--header-h) 0 0 0;
+    background: rgba(2, 6, 23, 0.5); z-index: 90;
+  }
+  .sidebar-backdrop.show { display: block; }
+
+  .nav-group-title {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--text-muted); padding: 12px 10px 6px;
+  }
+  .nav-item {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    text-align: left; padding: 10px 12px; border-radius: 10px; border: none;
+    background: transparent; color: var(--text); font-size: 14px; font-weight: 600;
+    cursor: pointer; margin-bottom: 3px; transition: background .15s, color .15s;
+  }
+  .nav-item:hover { background: var(--surface-2); }
+  .nav-item.active { background: var(--primary-soft); color: var(--primary-dark); }
+  .nav-badge {
+    font-size: 11px; padding: 2px 7px; border-radius: 999px;
+    background: var(--surface-2); color: var(--text-muted); font-weight: 700;
+  }
+  .nav-item.active .nav-badge { background: var(--primary); color: #fff; }
+  .toc-sub { padding-left: 14px; margin-bottom: 8px; }
+  .toc-link {
+    display: block; padding: 5px 10px; font-size: 13px; color: var(--text-muted);
+    text-decoration: none; border-left: 2px solid var(--border); transition: color .15s, border-color .15s;
+  }
+  .toc-link:hover { color: var(--primary); border-left-color: var(--primary); }
+
+  /* Main content */
+  .main { flex: 1; min-width: 0; padding: 20px 16px 40px; }
+
+  @media (min-width: 1024px) {
+    body { padding-bottom: 24px; }
+    .menu-btn, .mobile-pills, .bottom-bar, .sidebar-backdrop { display: none !important; }
+    .sidebar {
+      position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h));
+      transform: none !important; flex-shrink: 0;
+    }
+    .main { padding: 28px 34px 56px; }
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+    color: #fff; border-radius: 18px; padding: 24px 22px; margin-bottom: 22px; box-shadow: var(--shadow);
+  }
+  .hero-tag {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; background: rgba(255,255,255,.18);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(21px, 3.2vw, 30px); line-height: 1.22; }
+  .hero p { margin: 0; opacity: .92; font-size: 14.5px; max-width: 820px; }
+  .stat-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px; margin-top: 18px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px; padding: 11px 13px;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; line-height: 1.15; }
+  .stat-lbl { font-size: 12px; opacity: .88; }
+
+  /* Sections & Cards */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 12px; font-size: clamp(18px, 2.4vw, 22px); color: var(--primary-dark);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .card h3 { margin: 18px 0 8px; font-size: 16.5px; color: var(--text); }
+  .card h4 { margin: 14px 0 6px; font-size: 15px; color: var(--primary-dark); }
+  .card p { margin: 0 0 10px; }
+  .card ul, .card ol { margin: 0 0 12px; padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .mini-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px;
+  }
+  .mini-card strong.title { display: block; color: var(--primary-dark); margin-bottom: 5px; font-size: 14.5px; }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm); padding: 13px 15px; margin: 12px 0;
+    border-left: 4px solid var(--primary); background: var(--primary-soft); font-size: 14.5px;
+  }
+  .callout.warn { border-left-color: var(--accent); background: var(--accent-soft); }
+  .callout.tip { border-left-color: var(--success); background: var(--success-soft); }
+  .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout-title {
+    font-weight: 800; display: block; margin-bottom: 4px;
+    font-size: 13.5px; text-transform: uppercase; letter-spacing: .04em;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 12px 0;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 14px; }
+  table.compact-grid { min-width: 260px; max-width: 420px; text-align: center; }
+  table.compact-grid th, table.compact-grid td { text-align: center; padding: 7px 10px; font-family: var(--font-mono); font-weight: 700; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; color: var(--primary-dark); }
+  tr:last-child td { border-bottom: none; }
+
+  /* Cell highlights for grid puzzles */
+  .c-start { background: #dcfce7; color: #166534; }
+  .c-goal { background: #bbf7d0; color: #14532d; }
+  .c-item { background: #dbeafe; color: #1e40af; }
+  .c-spill { background: #fed7aa; color: #9a3412; }
+  .c-block { background: #1e293b; color: #f8fafc; }
+  .c-energy { background: #fef9c3; color: #854d0e; }
+  [data-theme="dark"] .c-start { background: rgba(34,197,94,.25); color: #86efac; }
+  [data-theme="dark"] .c-goal { background: rgba(16,185,129,.35); color: #6ee7b7; }
+  [data-theme="dark"] .c-item { background: rgba(59,130,246,.28); color: #93c5fd; }
+  [data-theme="dark"] .c-spill { background: rgba(249,115,22,.28); color: #fdba74; }
+  [data-theme="dark"] .c-block { background: #020617; color: #cbd5e1; }
+  [data-theme="dark"] .c-energy { background: rgba(234,179,8,.25); color: #fde047; }
+
+  /* Formulas & Trees */
+  .formula-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 4px solid var(--purple); border-radius: var(--radius-sm);
+    padding: 11px 14px; font-family: var(--font-mono); font-size: 13.5px;
+    margin: 10px 0; overflow-x: auto; line-height: 1.55; white-space: pre-wrap;
+  }
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark);
+  }
+  .tag.num { background: var(--purple-soft); color: var(--purple); }
+  .tag.s1 { background: #fee2e2; color: #991b1b; }
+  .tag.s2 { background: #fef3c7; color: #92400e; }
+  .tag.pyq { background: #fce7f3; color: #9d174d; }
+  .tag.syl { background: #ccfbf1; color: #115e59; }
+  [data-theme="dark"] .tag.s1 { background: rgba(239,68,68,.24); color: #fca5a5; }
+  [data-theme="dark"] .tag.s2 { background: rgba(245,158,11,.24); color: #fcd34d; }
+  [data-theme="dark"] .tag.pyq { background: rgba(236,72,153,.24); color: #f9a8d4; }
+  [data-theme="dark"] .tag.syl { background: rgba(20,184,166,.24); color: #5eead4; }
+
+  /* Visual Diagrams */
+  .matrix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+  @media (max-width: 600px) { .matrix-grid { grid-template-columns: 1fr; } }
+  .matrix-cell { border-radius: 12px; padding: 14px; border: 1px solid var(--border); }
+  .spectrum-bar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin: 12px 0;
+  }
+  .spec-step {
+    padding: 12px; border-radius: 10px; background: var(--surface-2);
+    border-top: 4px solid var(--primary); font-size: 13.5px;
+  }
+
+  /* Question Accordions */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .btn {
+    padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; min-height: 40px; transition: all .15s;
+  }
+  .btn:hover { border-color: var(--primary); }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.active-filter { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
+
+  .qa-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .qa-card.mastered { border-color: var(--success); }
+  .qa-head {
+    padding: 15px 16px; display: flex; gap: 12px; align-items: flex-start;
+    cursor: pointer; user-select: none;
+  }
+  .qa-head:hover { background: var(--surface-2); }
+  .qa-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; align-items: center; }
+  .qa-q { font-weight: 700; font-size: 15px; color: var(--text); margin: 0; }
+  .qa-body { padding: 0 16px 16px; border-top: 1px dashed var(--border); display: block; }
+  .qa-card.collapsed .qa-body { display: none; }
+  .qa-toggle {
+    margin-left: auto; font-size: 13px; font-weight: 700; color: var(--primary);
+    flex-shrink: 0; padding: 4px 8px; border-radius: 8px; background: var(--primary-soft);
+  }
+  .master-check {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
+    font-weight: 600; color: var(--text-muted); margin-top: 10px; cursor: pointer;
+  }
+  .master-check input { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; }
+
+  /* Quiz */
+  .quiz-q {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+  }
+  .quiz-opt {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+    padding: 11px 13px; margin: 7px 0; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 14.5px; cursor: pointer;
+    min-height: 44px; transition: all .15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+  .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); font-weight: 700; }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); }
+  .quiz-exp {
+    margin-top: 10px; padding: 10px 13px; border-radius: 9px;
+    background: var(--primary-soft); font-size: 13.8px; display: none;
+  }
+  .quiz-exp.show { display: block; }
+
+  /* Search results banner */
+  .search-banner {
+    display: none; background: var(--accent-soft); border: 1px solid var(--accent);
+    border-radius: var(--radius-sm); padding: 12px 15px; margin-bottom: 16px; font-size: 14px;
+    justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .search-banner.show { display: flex; }
+
+  /* Bottom Mobile Nav */
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 62px;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; align-items: center; z-index: 98;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-btn {
+    border: none; background: transparent; color: var(--text-muted); font-size: 11px;
+    font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    cursor: pointer; padding: 6px 10px; min-width: 58px;
+  }
+  .bottom-btn span.ico { font-size: 18px; line-height: 1.1; }
+  .bottom-btn.active { color: var(--primary); }
+
+  /* Progress bar */
+  .progress-track {
+    height: 10px; background: var(--surface-2); border-radius: 999px;
+    overflow: hidden; border: 1px solid var(--border); margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--primary), var(--success));
+    width: 0%; transition: width .25s ease;
+  }
+
+  /* Print */
+  @media print {
+    .topbar, .sidebar, .mobile-pills, .bottom-bar, .toolbar, .search-banner { display: none !important; }
+    .section { display: block !important; page-break-before: auto; }
+    .qa-card.collapsed .qa-body { display: block !important; }
+    body { background: #fff; color: #000; padding: 0; }
+    .card, .qa-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="brand">
+    <div class="brand-title">AIML ZG557 · Artificial &amp; Computational Intelligence</div>
+    <div class="brand-sub">BITS Pilani WILP · Mid-Sem (EC-2) Master Guide · Topics 1–8</div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="search" id="searchInput" class="search-input" placeholder="Search A*, IDA*, PEAS, ACO, GA, NEAT, Alpha-Beta, MCTS..." aria-label="Search study guide" />
+    <button class="clear-search" id="clearSearch" aria-label="Clear search">✕</button>
+  </div>
+  <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light mode" aria-label="Toggle theme">🌙</button>
+</header>
+
+<nav class="mobile-pills" id="mobilePills" aria-label="Module Navigation">
+  <button class="pill active" data-tab="overview">Overview</button>
+  <button class="pill" data-tab="u1">T1–T2: Agents &amp; Search</button>
+  <button class="pill" data-tab="u2">T3–T4: Heuristics &amp; Local</button>
+  <button class="pill" data-tab="u3">T5–T6: GA, ACO &amp; NAS</button>
+  <button class="pill" data-tab="u4">T7–T8: Games &amp; MCTS</button>
+  <button class="pill" data-tab="questions">Solved Qs (22)</button>
+  <button class="pill" data-tab="quiz">MCQ Quiz (20)</button>
+  <button class="pill" data-tab="formulas">Formulas</button>
+</nav>
+
+<div class="sidebar-backdrop" id="backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+    <div class="nav-group-title">Syllabus Modules (CS#1–CS#8)</div>
+    <button class="nav-item active" data-tab="overview"><span>🧭 Overview &amp; Syllabus</span></button>
+
+    <button class="nav-item" data-tab="u1"><span>🤖 T1–T2: Agents &amp; Search</span><span class="nav-badge">CS 1–3</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#u1-ai" data-jump="u1">4 Approaches &amp; Turing Test</a>
+      <a class="toc-link" href="#u1-agents" data-jump="u1">PEAS, Environments &amp; 5 Agents</a>
+      <a class="toc-link" href="#u1-uninf" data-jump="u1">Problem Form. &amp; Uninformed</a>
+      <a class="toc-link" href="#u1-inf" data-jump="u1">GBFS, A*, IDA*, RBFS &amp; Proofs</a>
+    </div>
+
+    <button class="nav-item" data-tab="u2"><span>🧭 T3–T4: Heuristics &amp; Local</span><span class="nav-badge">CS 4–5</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#u2-heur" data-jump="u2">b*, Relaxed, PDBs &amp; Landmarks</a>
+      <a class="toc-link" href="#u2-learn" data-jump="u2">Learning Heuristics (CNNs)</a>
+      <a class="toc-link" href="#u2-local" data-jump="u2">Hill Climbing &amp; Beam Search</a>
+      <a class="toc-link" href="#u2-online" data-jump="u2">Online vs. Offline Search</a>
+    </div>
+
+    <button class="nav-item" data-tab="u3"><span>🧬 T5–T6: GA, ACO &amp; NAS</span><span class="nav-badge">CS 6–7</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#u3-ga" data-jump="u3">Genetic Algorithms (GA)</a>
+      <a class="toc-link" href="#u3-aco" data-jump="u3">ACO &amp; PSO Comparison</a>
+      <a class="toc-link" href="#u3-nas" data-jump="u3">NAS: NEAT, DeepNEAT, CoDeepNEAT</a>
+    </div>
+
+    <button class="nav-item" data-tab="u4"><span>♟️ T7–T8: Adversarial &amp; MCTS</span><span class="nav-badge">CS 7–8</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#u4-game" data-jump="u4">Game Formulation &amp; Minimax</a>
+      <a class="toc-link" href="#u4-eval" data-jump="u4">Static Evaluation Functions</a>
+      <a class="toc-link" href="#u4-ab" data-jump="u4">Alpha-Beta Pruning &amp; Ordering</a>
+      <a class="toc-link" href="#u4-mcts" data-jump="u4">Monte Carlo Tree Search (UCB1)</a>
+    </div>
+
+    <div class="nav-group-title">Exam Prep &amp; Sample Papers</div>
+    <button class="nav-item" data-tab="questions"><span>✅ Solved Qs &amp; Samples</span><span class="nav-badge">22</span></button>
+    <button class="nav-item" data-tab="quiz"><span>🧠 Practice MCQ Quiz</span><span class="nav-badge">20</span></button>
+    <button class="nav-item" data-tab="formulas"><span>📐 Formulas &amp; Calculators</span></button>
+
+    <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);display:flex;justify-content:space-between;">
+        <span>Questions Mastered</span>
+        <span id="sidebarProgressTxt">0 / 22</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="sidebarProgressBar"></div></div>
+      <button class="btn" style="width:100%;margin-top:6px;font-size:12.5px;min-height:34px;padding:6px;" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent">
+
+    <div class="search-banner" id="searchBanner">
+      <span id="searchCount">Showing matches</span>
+      <button class="btn" style="min-height:32px;padding:4px 10px;" id="resetSearchBtn">Show All Sections</button>
+    </div>
+
+    <!-- ==================== OVERVIEW ==================== -->
+    <section class="section active" id="sec-overview">
+      <div class="hero">
+        <span class="hero-tag">BITS Pilani WILP · Mid-Semester (EC-2) Master Guide</span>
+        <h1>AIML ZG557: Artificial &amp; Computational Intelligence</h1>
+        <p>Complete exam revision guide built from CS#1–CS#8 slides, IDA*/RBFS/Hill-Climbing webinars, the previous-year sample deck, both official EC-2 sample papers, 12 extra syllabus-aligned solved questions, and a 20-question interactive MCQ test.</p>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">8 Topics</div><div class="stat-lbl">Full EC-2 Syllabus</div></div>
+          <div class="stat-card"><div class="stat-num">22 Q&amp;As</div><div class="stat-lbl">Sample 1, 2, PYQ + Extra</div></div>
+          <div class="stat-card"><div class="stat-num">20 MCQs</div><div class="stat-lbl">Instant Self-Grading</div></div>
+          <div class="stat-card"><div class="stat-num" id="heroProgress">0%</div><div class="stat-lbl">Mastery Progress</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎯 EC-2 Exam Blueprint &amp; High-Scoring Checklist</h2>
+        <div class="grid-3">
+          <div class="mini-card">
+            <strong class="title">Exam Format</strong>
+            <strong>Closed Book · 2 Hours · 30% Weightage (30 Marks)</strong>. Typically 4 multi-part questions combining short concepts, PEAS/Problem Formulation, Search/Adversarial trace, and Evolutionary/Swarm numericals.
+          </div>
+          <div class="mini-card">
+            <strong class="title">Always Annotate Trees</strong>
+            In A*, IDA*, RBFS, and UCS, ALWAYS label every node with <code>g(n)</code>, <code>h(n)</code>, and <code>f(n)</code> and show <code>OPEN / CLOSED</code> lists—unannotated trees lose marks!
+          </div>
+          <div class="mini-card">
+            <strong class="title">State Assumptions First</strong>
+            Note #3 on BITS papers: <em>"Assumptions made if any, should be stated clearly at the beginning of your answer"</em> (e.g., tie-breaking order, revisit rules, GA fitness formula).
+          </div>
+        </div>
+        <div class="callout tip">
+          <span class="callout-title">Recurring BITS EC-2 Question Pattern</span>
+          Notice the pattern across Sample 1, Sample 2, and PYQ deck: <strong>Q1</strong> = Conceptual short answers (Turing Test, Tree vs. Graph, Forward vs. Backward, PSO vs. ACO, State Data Structure); <strong>Q2</strong> = Grid/Graph Search Trace (A*, IDA*, UCS); <strong>Q3</strong> = PEAS + Problem Formulation + Environment Dimensions (or Sliding-Tile A* proof); <strong>Q4</strong> = Step-by-step Genetic Algorithm / ACO / Alpha-Beta / MCTS trace.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🗺️ Official Mid-Semester Syllabus Map (Topics 1–8)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Unit</th><th>Syllabus Topics</th><th>Core Algorithms &amp; Exam Hotspots</th><th>Jump</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Unit 1</strong><br/>CS #1–#3</td>
+                <td><strong>T1:</strong> AI definitions, domains, agents, rationality, PEAS, environments, 5 agent structures.<br/><strong>T2:</strong> Problem formulation, BFS/DFS/UCS/IDS, GBFS, A*, Optimality, IDA*, RBFS.</td>
+                <td>PEAS + 7 environment dimensions, Tree vs. Graph search, Forward vs. Backward, A* trace &amp; optimality proof, IDA* threshold updates.</td>
+                <td><button class="btn" onclick="switchTab('u1')">Study U1</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 2</strong><br/>CS #4–#5</td>
+                <td><strong>T3:</strong> Heuristic accuracy ($b^*$), admissibility/consistency, relaxed problems, PDBs, landmarks, CNN learned heuristics.<br/><strong>T4:</strong> Local search, Hill Climbing, Local Beam Search, Online Search Agents.</td>
+                <td>Relaxed problem dominance, $h(s,\theta)$ with CoAtNet, Steepest/Stochastic/Random-Restart HC, Local maxima/plateau/ridge, Beam $k=3$.</td>
+                <td><button class="btn" onclick="switchTab('u2')">Study U2</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 3</strong><br/>CS #6–#7</td>
+                <td><strong>T5:</strong> Genetic Algorithms (GA), Ant Colony Optimization (ACO), PSO vs. ACO.<br/><strong>T6:</strong> Neural Architecture Search (NAS), Neuroevolution: NEAT, DeepNEAT, CoDeepNEAT.</td>
+                <td>Binary/Integer GA 1-iteration trace (Tournament/Roulette, 1-pt crossover, mutation), ACO $P_{ij}^k$ &amp; pheromone update, CoDeepNEAT Blueprints/Modules.</td>
+                <td><button class="btn" onclick="switchTab('u3')">Study U3</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 4</strong><br/>CS #7–#8</td>
+                <td><strong>T7:</strong> Adversarial search, game formulation, Minimax.<br/><strong>T8:</strong> Static evaluation functions, Alpha-Beta pruning, Monte Carlo Tree Search (MCTS).</td>
+                <td>6-tuple game formulation, Minimax backup, weighted static eval, $\alpha/\beta$ cutoffs &amp; $O(b^{m/2})$ ordering, 4 MCTS phases + UCB1 formula.</td>
+                <td><button class="btn" onclick="switchTab('u4')">Study U4</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 1: TOPICS 1 & 2 ==================== -->
+    <section class="section" id="sec-u1">
+      <div class="card" id="u1-ai">
+        <h2>🤖 Topic 1: What is AI? Four Approaches &amp; Turing Test</h2>
+        <div class="matrix-grid">
+          <div class="matrix-cell" style="background:var(--primary-soft);">
+            <strong>1. Thinking Humanly (Cognitive Modeling)</strong><br/>
+            <small>Emulating human cognitive processes via introspection, psychological experiments, and brain imaging (Cognitive Science).</small>
+          </div>
+          <div class="matrix-cell" style="background:var(--purple-soft);">
+            <strong>2. Thinking Rationally ("Laws of Thought")</strong><br/>
+            <small>Aristotle's syllogisms &amp; formal logic for irrefutable reasoning. Limits: hard to encode informal/uncertain real-world knowledge; combinatorial explosion.</small>
+          </div>
+          <div class="matrix-cell" style="background:var(--accent-soft);">
+            <strong>3. Acting Humanly (Turing Test)</strong><br/>
+            <small>Requires 4 core capabilities: <strong>NLP, Knowledge Representation, Automated Reasoning, Machine Learning</strong> (+ Computer Vision &amp; Robotics for Total Turing Test).</small>
+          </div>
+          <div class="matrix-cell" style="background:var(--success-soft);">
+            <strong>4. Acting Rationally (Rational Agent) ★</strong><br/>
+            <small>Course focus! Doing the <em>right thing</em> to maximize expected performance measure given percept history &amp; built-in knowledge. General, mathematically formalizable.</small>
+          </div>
+        </div>
+        <div class="callout">
+          <span class="callout-title">Rationality ≠ Omniscience or Perfection</span>
+          A <strong>rational agent</strong> maximizes <em>expected</em> performance based on its percept sequence so far—it does NOT know the future (omniscience). Rationality encourages <strong>information gathering</strong> (exploration) and <strong>learning</strong> (autonomy).
+        </div>
+        <h3>Application Domains &amp; AI Challenges</h3>
+        <div class="grid-3">
+          <div class="mini-card"><strong class="title">Healthcare</strong>Diagnostics, radiology, drug discovery. <em>Challenges:</em> Privacy (HIPAA/DPDP), interpretability, imbalanced rare diseases, liability.</div>
+          <div class="mini-card"><strong class="title">Autonomous Vehicles</strong>Perception, path planning, control. <em>Challenges:</em> Real-time safety-critical edge cases, adversarial weather, sensor noise, ethical dilemmas.</div>
+          <div class="mini-card"><strong class="title">Finance &amp; NLP</strong>Fraud detection, algorithmic trading, LLMs. <em>Challenges:</em> Algorithmic bias, explainability for regulators, hallucinations, concept drift.</div>
+        </div>
+      </div>
+
+      <div class="card" id="u1-agents">
+        <h2>🧭 PEAS, Task Environments &amp; Five Agent Structures</h2>
+        <p><strong>Agent = Architecture + Program.</strong> The <em>agent function</em> maps percept histories to actions ($f: P^* \rightarrow A$). Always specify a task environment using <strong>PEAS</strong>: <strong>P</strong>erformance Measure, <strong>E</strong>nvironment, <strong>A</strong>ctuators, <strong>S</strong>ensors.</p>
+        <h3>Seven Dimensions of Task Environments</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>Pair / Options</th><th>Key Exam Check</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Observability</strong></td><td>Fully vs. Partially vs. Unobservable</td><td>Do sensors give complete state relevant to action choice? (Chess = Full; Driving/Poker = Partial)</td></tr>
+              <tr><td><strong>Agents</strong></td><td>Single-agent vs. Multi-agent</td><td>Are other entities maximizing their own performance measures? (Competitive vs. Cooperative)</td></tr>
+              <tr><td><strong>Determinism</strong></td><td>Deterministic vs. Stochastic (vs. Strategic)</td><td>Is next state completely determined by current state + action? (Noise/other agents → Stochastic)</td></tr>
+              <tr><td><strong>Episodicity</strong></td><td>Episodic vs. Sequential</td><td>Does current choice affect future decisions? (Part inspection = Episodic; Chess/Driving = Sequential)</td></tr>
+              <tr><td><strong>Dynamics</strong></td><td>Static vs. Dynamic (vs. Semidynamic)</td><td>Can environment change while agent deliberates? (Semidynamic: env fixed, score decays with time, e.g., timed chess)</td></tr>
+              <tr><td><strong>Continuity</strong></td><td>Discrete vs. Continuous</td><td>Finite distinct states/time/percepts/actions vs. continuous ranges (speed, steering, camera pixels)</td></tr>
+              <tr><td><strong>Knowledge</strong></td><td>Known vs. Unknown</td><td>Does the agent know the "laws of physics" / outcome rules of actions? (Knowledge is about agent, not env!)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Five Basic Agent Architectures (Increasing Sophistication)</h3>
+        <div class="spectrum-bar">
+          <div class="spec-step"><strong>1. Simple Reflex</strong><br/>Condition-action rules on <em>current percept only</em>. Works only in fully observable environments.</div>
+          <div class="spec-step"><strong>2. Model-Based Reflex</strong><br/>Maintains <em>internal state</em> using transition + sensor models to handle partial observability.</div>
+          <div class="spec-step"><strong>3. Goal-Based</strong><br/>Uses <em>goal info</em> + search/planning to choose actions reaching desired future states.</div>
+          <div class="spec-step"><strong>4. Utility-Based</strong><br/>Uses a <em>utility function</em> to compare conflicting goals &amp; trade-offs (speed vs. safety) under uncertainty.</div>
+          <div class="spec-step" style="border-top-color:var(--success);"><strong>5. Learning Agent</strong><br/>4 components: <em>Performance Element, Critic, Learning Element, Problem Generator</em>.</div>
+        </div>
+      </div>
+
+      <div class="card" id="u1-uninf">
+        <h2>🔍 Topic 2: Problem Formulation &amp; Uninformed Search</h2>
+        <p><strong>5 Components of Problem Formulation:</strong> (1) <strong>Initial State</strong>, (2) <strong>Actions(s)</strong>, (3) <strong>Transition Model Result(s, a)</strong> (together defining the State Space), (4) <strong>Goal Test</strong>, (5) <strong>Path Cost</strong> (sum of step costs).</p>
+        <p><strong>State vs. Node:</strong> A <em>state</em> is a world configuration. A <em>node</em> is a search-tree bookkeeping structure containing <code>n.STATE</code>, <code>n.PARENT</code>, <code>n.ACTION</code>, and <code>n.PATH-COST (g)</code>.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong class="title">Tree Search vs. Graph Search</strong>
+            <strong>Tree Search</strong> does not track visited states → can re-expand repeated states or enter infinite loops on cyclic graphs. <strong>Graph Search</strong> adds an <code>EXPLORED</code> (CLOSED) set so each state is expanded at most once (vital for grids/road maps/puzzles with cycles).
+          </div>
+          <div class="mini-card">
+            <strong class="title">Forward vs. Backward Search</strong>
+            <strong>Forward (Data-Driven):</strong> Start from initial data/facts → work toward goal (best when many goal states or clear input features, e.g., plant classification).<br/>
+            <strong>Backward (Goal-Driven):</strong> Start from goal → work backward (best when branching factor is smaller backward, e.g., finding common ancestor).
+          </div>
+        </div>
+
+        <h3>Uninformed vs. Informed Search Complexity Summary</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Algorithm</th><th>Frontier DS</th><th>Complete?</th><th>Optimal?</th><th>Time</th><th>Space</th></tr></thead>
+            <tbody>
+              <tr><td><strong>BFS</strong></td><td>FIFO Queue</td><td>Yes (finite $b$)</td><td>Yes (unit step cost)</td><td>$O(b^d)$</td><td>$O(b^d)$</td></tr>
+              <tr><td><strong>UCS</strong></td><td>Priority Queue ($g$)</td><td>Yes ($c \ge \epsilon > 0$)</td><td><strong>Yes</strong></td><td>$O(b^{1+\lfloor C^*/\epsilon \rfloor})$</td><td>$O(b^{1+\lfloor C^*/\epsilon \rfloor})$</td></tr>
+              <tr><td><strong>DFS</strong></td><td>LIFO Stack</td><td>No (infinite/loops)</td><td>No</td><td>$O(b^m)$</td><td><strong>$O(bm)$</strong></td></tr>
+              <tr><td><strong>IDS (IDDFS)</strong></td><td>Stack + depth limit</td><td>Yes (finite $b$)</td><td>Yes (unit step cost)</td><td>$O(b^d)$</td><td><strong>$O(bd)$</strong></td></tr>
+              <tr><td><strong>GBFS</strong></td><td>PQ ($f = h$)</td><td>No (loops in tree)</td><td>No</td><td>$O(b^m)$</td><td>$O(b^m)$</td></tr>
+              <tr><td><strong>A*</strong></td><td>PQ ($f = g+h$)</td><td>Yes ($c \ge \epsilon > 0$)</td><td>Tree: Adm; Graph: Cons</td><td>Exponential (worst)</td><td>Exponential ($O(b^d)$)</td></tr>
+              <tr><td><strong>IDA*</strong></td><td>DFS + $f$-threshold</td><td>Yes</td><td>Yes (admissible $h$)</td><td>Exponential</td><td><strong>$O(bd)$ linear!</strong></td></tr>
+              <tr><td><strong>RBFS</strong></td><td>Recursive + $f$-limit</td><td>Yes</td><td>Yes (admissible $h$)</td><td>Exponential</td><td><strong>$O(bd)$ linear!</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="u1-inf">
+        <h2>⭐ Informed Search: GBFS, A*, IDA*, RBFS &amp; Optimality Proofs</h2>
+        <ul>
+          <li><strong>Greedy Best-First Search (GBFS):</strong> $f(n) = h(n)$. Fast and goal-directed, but ignores path cost $g(n)$ → <strong>not optimal</strong> and can get stuck in loops.</li>
+          <li><strong>A* Search:</strong> $f(n) = g(n) + h(n)$ = estimated total cost of cheapest solution through $n$.</li>
+          <li><strong>Admissibility:</strong> $0 \le h(n) \le h^*(n)$ for every node $n$ (never overestimates true remaining cost). Guarantees A* <strong>Tree Search</strong> is optimal.</li>
+          <li><strong>Consistency (Monotonicity / Triangle Inequality):</strong> $h(n) \le c(n, a, n') + h(n')$ for every transition. Every consistent heuristic is admissible (converse is false). Guarantees $f(n)$ is <strong>non-decreasing</strong> along any path, making A* <strong>Graph Search</strong> optimal without re-opening CLOSED nodes.</li>
+          <li><strong>IDA* (Iterative Deepening A*):</strong> Runs DFS with a cutoff on $f(n)$ (not depth). Initial threshold = $h(\text{start})$. Each pruned node with $f(n) > \text{threshold}$ proposes its $f(n)$; next threshold = <strong>minimum $f(n)$ among all pruned nodes</strong>. Linear memory $O(bd)$!</li>
+          <li><strong>RBFS (Recursive Best-First Search):</strong> Mimics best-first search in linear space $O(bd)$ by passing <code>f_limit</code> = the $f$-value of the best <em>alternative</em> path from any ancestor. When the current branch exceeds <code>f_limit</code>, RBFS unwinds and <strong>replaces the abandoned node's $f$-value with its best forgotten child's backed-up $f$-value</strong> so it remembers whether to revisit later.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 2: TOPICS 3 & 4 ==================== -->
+    <section class="section" id="sec-u2">
+      <div class="card" id="u2-heur">
+        <h2>📐 Topic 3: Heuristic Design, Accuracy &amp; Dominance</h2>
+        <div class="formula-box">Effective Branching Factor (b*):   N + 1 = 1 + b* + (b*)² + ... + (b*)ᵈ
+(Goal: b* as close to 1.0 as possible; e.g., Manhattan Distance b* ≈ 1.24 vs Misplaced Tiles b* ≈ 1.48 on 8-puzzle)</div>
+        <ul>
+          <li><strong>Dominance:</strong> If $h_2(n) \ge h_1(n)$ for all $n$ and both are admissible, $h_2$ <strong>dominates</strong> $h_1$ — A* with $h_2$ will never expand more nodes than with $h_1$ (except ties).</li>
+          <li><strong>Combining Admissible Heuristics:</strong> $h(n) = \max(h_1(n), h_2(n), \dots, h_m(n))$ is STILL admissible and dominates every component!</li>
+          <li><strong>Generating Admissible Heuristics:</strong>
+            <ol>
+              <li><strong>Relaxed Problems:</strong> Remove one or more action constraints. Since the relaxed state space is a superset, its exact optimal solution cost is ALWAYS a lower bound ($\le h^*(n)$) → guaranteed admissible! (8-puzzle: drop adjacency &amp; blank rules → Misplaced Tiles; drop blank rule only → Manhattan Distance.)</li>
+              <li><strong>Pattern Databases (PDBs):</strong> Precompute exact optimal costs of solving subproblems (e.g., tiles 1–4 only) via backward BFS from goal and store in a lookup table. Disjoint PDBs can be <em>summed</em> while staying admissible.</li>
+              <li><strong>Landmarks (Differential Heuristics):</strong> Precompute exact shortest distances to chosen landmark nodes $L$; by triangle inequality, $h(n) = \max_L |d(n,L) - d(G,L)|$ is admissible.</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" id="u2-learn">
+        <h2>🧠 Use Case: Learning Heuristics via Supervised Learning (CS#4)</h2>
+        <p>From the reference paper covered in CS#4 (grid domains: <strong>Sokoban, Maze with Teleports, Sliding Tile Puzzle</strong>):</p>
+        <ul>
+          <li><strong>Representation:</strong> A neural network approximates the heuristic as $h(s, \theta)$, where $s$ is the grid state and $\theta$ are learned parameters.</li>
+          <li><strong>Architecture:</strong> <strong>7 Convolution layers → 4 CoAt (Convolution + Attention) blocks → Mean Pooling → Fully Connected layer</strong> outputting a single scalar heuristic estimate.</li>
+          <li><strong>Training Data &amp; Trade-off:</strong> Trained via supervised learning on solved state-to-goal distances (experience). Learned neural heuristics dramatically cut expanded nodes in <strong>GBFS and A*</strong>, though they are generally <em>not guaranteed admissible</em> (trading strict optimality for speed on huge state spaces).</li>
+        </ul>
+      </div>
+
+      <div class="card" id="u2-local">
+        <h2>⛰️ Topic 4: Local Search, Hill Climbing &amp; Local Beam Search</h2>
+        <p><strong>When to Use Local Search:</strong> When the <em>path</em> to the goal does not matter—only the <strong>final state configuration</strong> (e.g., N-Queens, TSP, job scheduling, VLSI layout, fuel-economy optimization). Keeps only a single current state (or $k$ states) → constant $O(1)$ memory!</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong class="title">Hill Climbing Variants</strong>
+            <ul>
+              <li><strong>Steepest-Ascent:</strong> Evaluates all neighbors; moves to the single highest-value neighbor.</li>
+              <li><strong>First-Choice:</strong> Generates neighbors randomly and moves to the first better one (good when branching factor is huge).</li>
+              <li><strong>Stochastic HC:</strong> Randomly chooses among uphill moves (probability proportional to steepness).</li>
+              <li><strong>Random-Restart HC:</strong> Runs HC from random starts until global optimum or $k$ restarts — <strong>complete with probability → 1</strong>!</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <strong class="title">Hill Climbing Traps (Why It Gets Stuck)</strong>
+            <ul>
+              <li><strong>Local Maximum (Optimum):</strong> Higher than all immediate neighbors, but lower than global maximum.</li>
+              <li><strong>Plateau (Flat Local Max / Shoulder):</strong> Flat region where all neighbors have equal value (sideways moves with a cap help escape shoulders).</li>
+              <li><strong>Ridge:</strong> Narrow high-value diagonal sequence hard to climb using single-axis steps.</li>
+            </ul>
+          </div>
+        </div>
+        <h3>Local Beam Search (Parameter $k$)</h3>
+        <p>Maintains <strong>$k$ states simultaneously</strong>. At each step, generates ALL successors of all $k$ states; if any is a goal, stop—otherwise pick the <strong>top $k$ best successors overall</strong> from the combined pool.</p>
+        <div class="callout warn">
+          <span class="callout-title">Exam Distinction: Local Beam Search ≠ $k$ Random Restarts!</span>
+          In $k$ parallel random restarts, threads run independently with zero communication. In <strong>Local Beam Search</strong>, states share information: if one state generates several great successors, the beam quickly shifts resources there! (Limitation: loss of diversity → fixed by <em>Stochastic Beam Search</em>.)
+        </div>
+      </div>
+
+      <div class="card" id="u2-online">
+        <h2>🌐 Online vs. Offline Search Agents</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>Offline Search</th><th>Online Search Agents</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Environment Model</strong></td><td>Full state space &amp; transitions known in advance.</td><td>Unknown / partially unknown; discovered while moving.</td></tr>
+              <tr><td><strong>Planning vs. Execution</strong></td><td>Compute complete plan first, then execute.</td><td>Interleaves computation, physical action, and sensing.</td></tr>
+              <tr><td><strong>Key Challenges</strong></td><td>Time &amp; memory complexity.</td><td>Irreversible actions (dead ends), competitive ratio (actual cost vs. optimal offline cost), exploration vs. exploitation.</td></tr>
+              <tr><td><strong>Examples</strong></td><td>BFS, UCS, A*, Hill Climbing, Local Beam Search.</td><td>Robot exploring unknown building, Online DFS, LRTA* (Learning Real-Time A*).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 3: TOPICS 5 & 6 ==================== -->
+    <section class="section" id="sec-u3">
+      <div class="card" id="u3-ga">
+        <h2>🧬 Topic 5A: Genetic Algorithms (GA)</h2>
+        <p>A stochastic population-based evolutionary search inspired by natural selection (can be viewed as stochastic local beam search with recombination of two parent states).</p>
+        <div class="spectrum-bar">
+          <div class="spec-step"><strong>1. Representation</strong><br/>Binary string, integer vector, or permutation (chromosome/genotype).</div>
+          <div class="spec-step"><strong>2. Init Population</strong><br/>Generate $N$ random candidate solutions.</div>
+          <div class="spec-step"><strong>3. Fitness Eval</strong><br/>Score every individual via objective fitness $f(x)$.</div>
+          <div class="spec-step"><strong>4. Selection</strong><br/>Roulette wheel ($P_i = f_i/\sum f$), Tournament ($k=2$), Rank, or Elitism.</div>
+          <div class="spec-step"><strong>5. Crossover</strong><br/>1-point, 2-point, or Uniform recombination of parents.</div>
+          <div class="spec-step"><strong>6. Mutation</strong><br/>Low-prob bit flip / random gene tweak to preserve diversity &amp; escape local optima.</div>
+        </div>
+      </div>
+
+      <div class="card" id="u3-aco">
+        <h2>🐜 Topic 5B: Ant Colony Optimization (ACO) &amp; PSO Comparison</h2>
+        <p>ACO models biological ants finding shortest paths via <strong>stigmergy</strong> (indirect communication by laying and sensing chemical <strong>pheromones</strong>).</p>
+        <div class="formula-box">1. Next Transition Probability (Ant k at node i choosing unvisited node j ∉ visit_k):
+   P_ij^k = [ (τ_ij)^α · (η_ij)^β ] / Σ_{h ∉ visit_k} [ (τ_ih)^α · (η_ih)^β ]
+   where τ_ij = pheromone on edge (i,j),  η_ij = 1 / cost(i,j)  (heuristic visibility)
+
+2. Pheromone Update (Evaporation + Reinforcement):
+   τ_ij^(new) = (1 − ρ) · τ_ij^(old) + Σ_k Δτ_ij^k
+   where Δτ_ij^k = Q / f_k   if ant k traversed edge (i,j), else 0
+   (ρ ∈ (0,1) = evaporation rate, Q = pheromone constant, f_k = tour/step cost of ant k)</div>
+        <ul>
+          <li><strong>Role of $\alpha$ (Pheromone Importance):</strong> Controls reliance on collective trail memory (exploitation). High $\alpha$ → rapid convergence to popular trails (risk of stagnation); $\alpha = 0$ → pure greedy heuristic search.</li>
+          <li><strong>Role of $\beta$ (Heuristic Importance):</strong> Controls reliance on local edge visibility $\eta_{ij} = 1/d_{ij}$. High $\beta$ → greedy nearest-neighbor preference; $\beta = 0$ → ignores distance and relies solely on pheromone.</li>
+          <li><strong>Role of $\rho$ (Evaporation):</strong> Prevents unlimited pheromone accumulation and enables forgetting suboptimal trails (promotes exploration).</li>
+        </ul>
+
+        <h3>ACO vs. PSO (Particle Swarm Optimization) — Frequent EC-2 Question!</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>Ant Colony Optimization (ACO)</th><th>Particle Swarm Optimization (PSO)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Biological Inspiration</strong></td><td>Foraging behavior of ants laying pheromone trails.</td><td>Social flocking of birds / schooling of fish.</td></tr>
+              <tr><td><strong>Problem Domain</strong></td><td><strong>Discrete / Combinatorial</strong> graphs (TSP, routing, scheduling).</td><td><strong>Continuous</strong> real-valued spaces (hyperparameter/function optimization).</td></tr>
+              <tr><td><strong>Solution Construction</strong></td><td>Ants build solutions step-by-step probabilistically on a graph.</td><td>Particles fly continuously by updating velocity &amp; position vectors.</td></tr>
+              <tr><td><strong>Communication</strong></td><td>Indirect via environment (pheromone matrix $\tau_{ij}$ — stigmergy).</td><td>Direct memory of personal best (<code>pBest</code>) &amp; global/neighborhood best (<code>gBest</code>).</td></tr>
+              <tr><td><strong>Key Parameters</strong></td><td>$\alpha$ (pheromone), $\beta$ (heuristic), $\rho$ (evaporation), $Q$.</td><td>Inertia weight $w$, cognitive coeff $c_1$, social coeff $c_2$.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="u3-nas">
+        <h2>🧠 Topic 6: Neural Architecture Search (NAS) &amp; Neuroevolution</h2>
+        <p><strong>Why NAS?</strong> Manually designing deep neural networks hits the human bottleneck (combinatorial search space of layers, kernel sizes, skip connections, hyperparameters). <strong>Neuroevolution</strong> applies evolutionary algorithms to evolve neural networks automatically.</p>
+        <div class="grid-3">
+          <div class="mini-card">
+            <strong class="title">1. NEAT</strong>
+            <em>NeuroEvolution of Augmenting Topologies.</em> Evolves BOTH weights and topology from minimal networks (complexification). Uses <strong>Innovation Numbers</strong> to align genes during crossover (solves competing conventions) and <strong>Speciation</strong> to protect novel structures while they optimize. <em>Limit:</em> Fails to scale to deep multi-layer CNNs/RNNs.
+          </div>
+          <div class="mini-card">
+            <strong class="title">2. DeepNEAT</strong>
+            Extends NEAT to deep networks: each chromosome is a graph where <strong>each node represents an entire layer</strong> (Conv, Pool, Dropout, Dense) with hyperparameters, and edges define layer connectivity. Trained via <strong>gradient descent (backprop)</strong>! <em>Limit:</em> Produces unstructured, random, non-modular graphs.
+          </div>
+          <div class="mini-card">
+            <strong class="title">3. CoDeepNEAT ★</strong>
+            <em>Co-evolving DeepNEAT.</em> Uses <strong>Bilevel Optimization</strong> (Evolution for architecture DNA + Backprop/SGD for weights) with <strong>two co-evolving populations</strong>:
+            <br/>• <strong>Modules (Micro-architecture):</strong> Small reusable neural sub-networks (e.g., Conv→ReLU→Pool).
+            <br/>• <strong>Blueprints (Macro-architecture):</strong> High-level graph whose nodes point to module <em>species</em>.
+            <br/><em>Result:</em> Deep, structured, modular, reusable networks (like ResNet/Inception)!
+          </div>
+        </div>
+        <div class="callout tip">
+          <span class="callout-title">CoDeepNEAT Phenotype Construction &amp; Fitness Attribution</span>
+          Select a Blueprint → replace each Blueprint node with a randomly chosen Module from the referenced Module species → assemble complete deep network (Phenotype) → train on data via backprop → measure validation accuracy (or BLEU for NLP) → assign fitness back to both the Blueprint and every Module used in it!
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 4: TOPICS 7 & 8 ==================== -->
+    <section class="section" id="sec-u4">
+      <div class="card" id="u4-game">
+        <h2>♟️ Topic 7: Adversarial Search &amp; Minimax</h2>
+        <p><strong>Zero-Sum, Deterministic, Turn-Taking, Perfect-Information Games</strong> (e.g., Chess, Tic-Tac-Toe, Checkers) involve an adversary whose gain is your loss.</p>
+        <h3>Formal 6-Tuple Game Formulation</h3>
+        <ol>
+          <li><strong>$S_0$ (Initial State):</strong> Starting board configuration.</li>
+          <li><strong>$\text{PLAYER}(s)$:</strong> Whose turn it is (MAX or MIN).</li>
+          <li><strong>$\text{ACTIONS}(s)$:</strong> Set of legal moves in state $s$.</li>
+          <li><strong>$\text{RESULT}(s, a)$:</strong> Transition model returning the resulting state.</li>
+          <li><strong>$\text{TERMINAL-TEST}(s)$:</strong> True if game has ended.</li>
+          <li><strong>$\text{UTILITY}(s, p)$:</strong> Final payoff for player $p$ at terminal state (e.g., Win = +1, Draw = 0, Loss = −1).</li>
+        </ol>
+        <h3>Minimax Algorithm</h3>
+        <div class="formula-box">MINIMAX(s) = UTILITY(s)                           if TERMINAL-TEST(s)
+           = max_{a ∈ ACTIONS(s)} MINIMAX(RESULT(s,a))   if PLAYER(s) == MAX
+           = min_{a ∈ ACTIONS(s)} MINIMAX(RESULT(s,a))   if PLAYER(s) == MIN</div>
+        <ul>
+          <li><strong>Properties:</strong> Complete (finite tree), Optimal (against an optimal opponent), Time = <strong>$O(b^m)$</strong>, Space = <strong>$O(bm)$</strong> (DFS).</li>
+        </ul>
+      </div>
+
+      <div class="card" id="u4-eval">
+        <h2>⚖️ Topic 8A: Static Evaluation Functions (Cutoff Search)</h2>
+        <p>For real games (Chess has $b \approx 35$, $m \approx 100$), searching to terminal leaves is impossible. Instead, stop at depth limit $d$ and estimate winning chances with a <strong>Static Evaluation Function</strong> $\text{EVAL}(s)$:</p>
+        <div class="formula-box">Weighted Linear Evaluation:  EVAL(s) = w₁·f₁(s) + w₂·f₂(s) + ... + wₙ·fₙ(s)
+Example (Chess):  Material + Mobility + King Safety + Center Control
+Properties: Must agree with UTILITY on terminal states, be fast to compute, and strongly correlate with actual win probability.</div>
+        <p><strong>Horizon Effect:</strong> Stopping at a fixed depth can push an unavoidable disaster just beyond the depth cutoff; mitigated by <em>quiescence search</em> (continuing search on volatile positions like captures).</p>
+      </div>
+
+      <div class="card" id="u4-ab">
+        <h2>✂️ Topic 8B: Alpha–Beta Pruning</h2>
+        <p>Computes the <strong>exact same optimal move as Minimax</strong> while pruning branches that cannot influence the final decision.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong class="title">Alpha ($\alpha$) &amp; Beta ($\beta$) Definitions</strong>
+            <ul>
+              <li><strong>$\alpha$ (init $-\infty$):</strong> Best (<strong>highest</strong>) value found so far along the path for <strong>MAX</strong>. Updated only at MAX nodes: $\alpha = \max(\alpha, v)$.</li>
+              <li><strong>$\beta$ (init $+\infty$):</strong> Best (<strong>lowest</strong>) value found so far along the path for <strong>MIN</strong>. Updated only at MIN nodes: $\beta = \min(\beta, v)$.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <strong class="title">Pruning Condition: $\beta \le \alpha$ (or $\alpha \ge \beta$)</strong>
+            <ul>
+              <li><strong>Beta Cutoff (at a MAX node):</strong> MAX finds a value $v \ge \beta$ → MIN parent above will never choose this branch → prune remaining siblings!</li>
+              <li><strong>Alpha Cutoff (at a MIN node):</strong> MIN finds a value $v \le \alpha$ → MAX parent above already has a better option $\alpha$ → prune remaining siblings!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout tip">
+          <span class="callout-title">Computational Efficiency &amp; Move Ordering</span>
+          Worst-case (bad ordering): still $O(b^m)$. <strong>Perfect move ordering</strong> (best moves explored first): drops to <strong>$O(b^{m/2})$</strong> — effectively <strong>doubling the searchable depth</strong> in the same time! Average random ordering: $O(b^{3m/4})$.
+        </div>
+      </div>
+
+      <div class="card" id="u4-mcts">
+        <h2>🎲 Topic 8C: Monte Carlo Tree Search (MCTS)</h2>
+        <p>Heuristic search algorithm ideal for huge branching factor games (e.g., Go, $b \approx 250$) where hand-crafted static evaluation functions fail. Grows the game tree asymmetrically using random rollouts (simulations).</p>
+        <div class="spectrum-bar">
+          <div class="spec-step"><strong>1. Selection</strong><br/>Start at root; descend picking child maximizing <strong>UCB1</strong> until reaching a node with unexplored moves.</div>
+          <div class="spec-step"><strong>2. Expansion</strong><br/>Add one (or more) new child node(s) for an unexplored legal move.</div>
+          <div class="spec-step"><strong>3. Simulation (Rollout)</strong><br/>Play random/heuristic moves from the new node until a terminal state (win/loss/draw).</div>
+          <div class="spec-step" style="border-top-color:var(--success);"><strong>4. Backpropagation</strong><br/>Propagate simulation outcome up to root, updating visit count $n_i$ and win score $w_i$ on every ancestor.</div>
+        </div>
+        <div class="formula-box">UCB1 (Upper Confidence Bound for Trees):
+  UCB1(i) = (w_i / n_i)  +  C · √( ln(N) / n_i )
+            \_________/     \_________________/
+            Exploitation        Exploration
+  w_i = wins for child i,   n_i = visits to child i,   N = visits to parent node,   C = exploration constant (often √2 ≈ 1.414 or 2)
+  Note: Any unvisited child (n_i = 0) has UCB1 = +∞ and is selected immediately!</div>
+      </div>
+    </section>
+
+    <!-- ==================== SOLVED QUESTIONS ==================== -->
+    <section class="section" id="sec-questions">
+      <div class="card" style="padding:16px 18px;">
+        <h2 style="margin-bottom:8px;">✅ 22 Solved Questions (Sample Papers 1 &amp; 2 + PYQ Deck + Syllabus Extra)</h2>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">Includes every question from both uploaded EC-2 sample papers, the official previous-year PPTX deck, and 12 extra syllabus-complete questions covering Topics 1–8. Toggle <strong>Self-Test Mode</strong> to practice actively!</p>
+        <div class="toolbar" id="qFilters">
+          <button class="btn active-filter" data-filter="ALL">All (22)</button>
+          <button class="btn" data-filter="S1">EC2 Sample 1 (4)</button>
+          <button class="btn" data-filter="S2">EC2 Sample 2 (4)</button>
+          <button class="btn" data-filter="PYQ">PYQ Deck (2)</button>
+          <button class="btn" data-filter="SYL">Syllabus Extra (12)</button>
+          <button class="btn" data-filter="NUM">Numerical / Trace (14)</button>
+          <button class="btn primary" id="toggleAllBtn">🙈 Self-Test Mode (Hide All)</button>
+        </div>
+      </div>
+      <div id="questionsContainer"></div>
+    </section>
+
+    <!-- ==================== INTERACTIVE QUIZ ==================== -->
+    <section class="section" id="sec-quiz">
+      <div class="card">
+        <h2>🧠 Interactive ACI Exam MCQ Practice (20 Questions)</h2>
+        <p>High-yield concept checks and trap-busters spanning all 8 mid-semester syllabus topics. Tap any option for instant grading and explanation.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:8px;">
+          <div style="font-weight:800;font-size:16px;color:var(--primary-dark);">Score: <span id="quizScore">0</span> / <span id="quizAnswered">0</span> answered (20 total)</div>
+          <button class="btn" id="resetQuizBtn">↺ Reset Quiz</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- ==================== FORMULAS & CALCULATORS ==================== -->
+    <section class="section" id="sec-formulas">
+      <div class="card">
+        <h2>📐 Master ACI Formula &amp; Exam-Trap Cheat Sheet</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Formula / Rule</th><th>Exam Trap to Avoid</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Manhattan Distance</strong></td><td><code>D = |x₁ − x₂| + |y₁ − y₂|</code></td><td>4-directional grids only (no diagonals). Always check if problem adds extra terms (e.g., remaining items + adjacent spills).</td></tr>
+              <tr><td><strong>A* Evaluation</strong></td><td><code>f(n) = g(n) + h(n)</code></td><td><strong>GBFS</strong> uses <code>f = h</code>; <strong>UCS</strong> uses <code>f = g</code>; <strong>A*</strong> uses <code>g + h</code>. Check goal test on <em>pop</em>, not on generation!</td></tr>
+              <tr><td><strong>Admissibility vs. Consistency</strong></td><td>Adm: <code>h(n) ≤ h*(n)</code><br/>Cons: <code>h(n) ≤ c(n,a,n') + h(n')</code></td><td>Consistent ⇒ Admissible (not vice versa!). Tree A* needs admissible; Graph A* needs consistent (or re-opening CLOSED).</td></tr>
+              <tr><td><strong>IDA* Threshold</strong></td><td><code>T₀ = h(start)</code><br/><code>T_next = min{ f(n) : f(n) > T_curr }</code></td><td>Do NOT increment threshold by +1 blindly—always set next threshold to the minimum pruned $f(n)$.</td></tr>
+              <tr><td><strong>Effective Branching $b^*$</strong></td><td><code>N + 1 = 1 + b* + (b*)² + ... + (b*)ᵈ</code></td><td>Lower $b^*$ (closer to 1) = stronger heuristic.</td></tr>
+              <tr><td><strong>Dominance &amp; Max Rule</strong></td><td><code>h(n) = max(h₁(n), h₂(n))</code></td><td><code>max</code> of admissible heuristics is always admissible; <code>sum</code> is ONLY admissible for disjoint subproblems.</td></tr>
+              <tr><td><strong>GA Roulette Selection</strong></td><td><code>P(i) = f(i) / Σ f(j)</code></td><td>For minimization (e.g., error $E$), convert to maximization fitness: <code>f = 1 / (1 + |E|)</code>.</td></tr>
+              <tr><td><strong>ACO Transition Prob.</strong></td><td><code>P_ij = (τ_ij^α · η_ij^β) / Σ_{h∉visit} (τ_ih^α · η_ih^β)</code></td><td>Remember <code>η_ij = 1 / d_ij</code> (inverse distance!) and sum ONLY over <em>unvisited</em> neighbors.</td></tr>
+              <tr><td><strong>ACO Pheromone Update</strong></td><td><code>τ_new = (1 − ρ)τ_old + Δτ</code><br/><code>Δτ_k = Q / f_k</code></td><td>Evaporation <code>(1 − ρ)</code> applies to ALL edges; reinforcement <code>Q / f_k</code> applies ONLY to edges traversed by ant $k$.</td></tr>
+              <tr><td><strong>Minimax &amp; Alpha-Beta</strong></td><td>Prune when <code>β ≤ α</code><br/>Best ordering: <code>O(b^{m/2})</code></td><td>MAX updates ONLY $\alpha$; MIN updates ONLY $\beta$. Never prune before passing parent $(\alpha, \beta)$ down!</td></tr>
+              <tr><td><strong>MCTS UCB1</strong></td><td><code>UCB1 = (w_i / n_i) + C · √(ln(N) / n_i)</code></td><td>Use natural log <code>ln</code> (base $e$), NOT $\log_{10}$! If $n_i = 0$, UCB1 = $+\infty$ (visit immediately).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧮 Interactive Practice Calculators</h2>
+        <div class="grid-3">
+          <div class="mini-card">
+            <strong class="title">1. A* Grid Manhattan &amp; f(n)</strong>
+            <div style="display:grid;gap:6px;margin-top:8px;font-size:13px;">
+              <label>Current (r,c): <input type="number" id="cR1" value="3" style="width:48px;"> , <input type="number" id="cC1" value="1" style="width:48px;"></label>
+              <label>Goal (r,c): <input type="number" id="cR2" value="3" style="width:48px;"> , <input type="number" id="cC2" value="4" style="width:48px;"></label>
+              <label>g(n): <input type="number" id="cG" value="0" style="width:60px;"> Extra h: <input type="number" id="cExtra" value="5" style="width:60px;"></label>
+              <div id="outAstar" class="formula-box" style="margin:4px 0 0;font-size:12.5px;"></div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <strong class="title">2. ACO Pheromone Update</strong>
+            <div style="display:grid;gap:6px;margin-top:8px;font-size:13px;">
+              <label>τ_old: <input type="number" step="0.01" id="acoOld" value="0.39" style="width:65px;"> ρ: <input type="number" step="0.05" id="acoRho" value="0.1" style="width:60px;"></label>
+              <label>Q: <input type="number" id="acoQ" value="100" style="width:65px;"> Cost f_k: <input type="number" id="acoCost" value="28" style="width:65px;"></label>
+              <div id="outAco" class="formula-box" style="margin:4px 0 0;font-size:12.5px;"></div>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <strong class="title">3. MCTS UCB1 Score</strong>
+            <div style="display:grid;gap:6px;margin-top:8px;font-size:13px;">
+              <label>Wins w_i: <input type="number" id="ucbW" value="7" style="width:55px;"> Visits n_i: <input type="number" id="ucbNi" value="10" style="width:55px;"></label>
+              <label>Parent N: <input type="number" id="ucbN" value="40" style="width:55px;"> Const C: <input type="number" step="0.01" id="ucbC" value="1.414" style="width:62px;"></label>
+              <div id="outUcb" class="formula-box" style="margin:4px 0 0;font-size:12.5px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Mobile Bottom Bar -->
+<nav class="bottom-bar" aria-label="Quick Mobile Navigation">
+  <button class="bottom-btn active" data-tab="overview"><span class="ico">🧭</span>Home</button>
+  <button class="bottom-btn" data-tab="u1"><span class="ico">📚</span>Notes</button>
+  <button class="bottom-btn" data-tab="questions"><span class="ico">✅</span>22 Qs</button>
+  <button class="bottom-btn" data-tab="quiz"><span class="ico">🧠</span>Quiz</button>
+  <button class="bottom-btn" data-tab="formulas"><span class="ico">📐</span>Formulas</button>
+</nav>
+
+<script>
+// ================= DATA: ALL 22 SOLVED QUESTIONS =================
+const QUESTIONS = [
+  // ---------- EC2 SAMPLE PAPER 1 ----------
+  {
+    id: "S1-Q1", src: "S1", num: false, marks: "8M",
+    title: "[EC2 Sample 1 · Q1] AI Domains, Tree vs. Graph Search, PSO vs. ACO & ACO Transition Probability",
+    prompt: "(a) Identify and explain two application domains of AI and discuss challenges. (b) Differentiate tree search vs. graph search with a scenario. (c) Compare PSO and ACO. (d) Define ACO transition probability and explain roles of α and β.",
+    answer: `<h4>(a) Two AI Application Domains &amp; Challenges (2M)</h4>
+    <ul>
+      <li><strong>Healthcare (Medical Diagnostics &amp; Drug Discovery):</strong> AI analyzes MRI/CT scans, predicts disease risk, and screens candidate molecules.<br/><em>Challenges:</em> Strict patient data privacy, lack of explainability in deep models (clinician trust), severe class imbalance on rare diseases, and legal accountability for misdiagnosis.</li>
+      <li><strong>Autonomous Vehicles (Transportation):</strong> AI fuses LiDAR/camera/radar sensors for perception, path planning, and real-time control.<br/><em>Challenges:</em> Safety-critical edge cases (unusual weather/occlusions), real-time latency constraints, adversarial inputs, and ethical decision-making during unavoidable collisions.</li>
+    </ul>
+    <h4>(b) Tree Search vs. Graph Search (2M)</h4>
+    <ul>
+      <li><strong>Tree Search:</strong> Expands nodes without recording visited states (no CLOSED/Explored set). Can revisit the same state repeatedly, causing exponential redundant work or infinite loops on cyclic graphs.</li>
+      <li><strong>Graph Search:</strong> Maintains an <code>EXPLORED</code> (CLOSED) set of expanded states and skips already-visited states, guaranteeing termination on finite cyclic graphs.</li>
+      <li><strong>Suitable Scenario for Graph Search:</strong> <em>GPS road-network navigation or 2D warehouse grid pathfinding</em>, where moving Up→Down or traveling around city blocks creates cycles—tree search could oscillate endlessly (A→B→A→B), whereas graph search expands each location once.</li>
+    </ul>
+    <h4>(c) PSO vs. ACO Comparison (2M)</h4>
+    <ul>
+      <li><strong>Similarities:</strong> Both are nature-inspired, population-based, derivative-free swarm metaheuristics balancing exploration and exploitation.</li>
+      <li><strong>Differences:</strong> <strong>PSO</strong> (bird flocking) optimizes <em>continuous</em> real-valued spaces by updating particle velocities/positions using personal best (<code>pBest</code>) and global best (<code>gBest</code>). <strong>ACO</strong> (foraging ants) solves <em>discrete/combinatorial</em> graph problems (TSP, routing) by probabilistically constructing paths using shared environmental pheromone trails ($\tau_{ij}$) and evaporation ($\rho$).</li>
+    </ul>
+    <h4>(d) ACO Transition Probability &amp; Role of α, β (2M)</h4>
+    <div class="formula-box">P_ij^k = [ (τ_ij)^α · (η_ij)^β ] / Σ_{h ∉ visit_k} [ (τ_ih)^α · (η_ih)^β ]     (for j ∉ visit_k; 0 otherwise)</div>
+    <ul>
+      <li><strong>α (Pheromone Importance):</strong> Controls how strongly ants trust past collective pheromone trails ($\tau_{ij}$). Higher $\alpha$ boosts <em>exploitation</em> (faster convergence, higher stagnation risk); $\alpha = 0$ turns ACO into a purely greedy heuristic search.</li>
+      <li><strong>β (Heuristic Importance):</strong> Controls how strongly ants favor locally attractive/short edges ($\eta_{ij} = 1/d_{ij}$). Higher $\beta$ biases toward immediate short links; $\beta = 0$ ignores edge cost and relies purely on pheromones.</li>
+    </ul>`
+  },
+  {
+    id: "S1-Q2", src: "S1", num: true, marks: "9M",
+    title: "[EC2 Sample 1 · Q2] 4×4 Warehouse Robot — 2-Level Search Tree, A* (g/h/f) & IDA* First 3 CLOSED Updates",
+    prompt: "Robot starts at C1 (S), must collect Items (It) and reach Dock (DV) at C4. Entering SP: +12; collecting It: −8; energy pack E: +1; blocked (#) impassable. h(n) = Manhattan(robot, DV) + (# remaining Items) + (# adjacent SP). (a) Expand 2 levels. (b) Compute g, h, f for all generated nodes. (c) Apply IDA* and show first 3 CLOSED list updates with OPEN/CLOSED.",
+    answer: `<div class="table-wrap"><table class="compact-grid">
+      <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+      <tbody>
+        <tr><th>A</th><td class="c-item">It</td><td class="c-energy">E</td><td class="c-block">#</td><td class="c-spill">SP</td></tr>
+        <tr><th>B</th><td class="c-spill">SP</td><td class="c-item">It</td><td class="c-energy">E</td><td class="c-spill">SP</td></tr>
+        <tr><th>C</th><td class="c-start">S</td><td class="c-energy">E</td><td class="c-item">It</td><td class="c-goal">DV</td></tr>
+        <tr><th>D</th><td class="c-item">It</td><td class="c-spill">SP</td><td class="c-spill">SP</td><td class="c-energy">E</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Clear Assumptions:</strong> (1) Initial uncollected Items = 4 (at A1, B2, C3, D1). (2) Adjacency is 4-directional (Up/Down/Left/Right). (3) Avoid immediate parent loopback in the 2-level tree &amp; track visited cells along current path in IDA*.</p>
+    <h4>(a) &amp; (b) 2-Level Search Tree &amp; Exact g / h / f Calculations (6M)</h4>
+    <div class="formula-box">Level 0: C1 (S, rem=4)   [g=0, Manh=3, rem=4, adjSP=1(B1) ⇒ h=8, f=8]
+ ├── Up    → B1 (SP, rem=4)  [g=12, Manh=4, rem=4, adjSP=0 ⇒ h=8, f=20]
+ │    ├── Up    → A1 (It, rem=3)  [g=12-8=4, Manh=5, rem=3, adjSP=1(B1) ⇒ h=9, f=13]
+ │    └── Right → B2 (It, rem=3)  [g=12-8=4, Manh=3, rem=3, adjSP=1(B1) ⇒ h=7, f=11]
+ ├── Right → C2 (E, rem=4)   [g=1,  Manh=2, rem=4, adjSP=1(D2) ⇒ h=7, f=8]
+ │    ├── Up    → B2 (It, rem=3)  [g=1-8=-7, Manh=3, rem=3, adjSP=1(B1) ⇒ h=7, f=0]
+ │    ├── Right → C3 (It, rem=3)  [g=1-8=-7, Manh=1, rem=3, adjSP=1(D3) ⇒ h=5, f=-2]
+ │    └── Down  → D2 (SP, rem=4)  [g=1+12=13, Manh=3, rem=4, adjSP=1(D3) ⇒ h=8, f=21]
+ └── Down  → D1 (It, rem=3)  [g=-8, Manh=4, rem=3, adjSP=1(D2) ⇒ h=8, f=0]
+      └── Right → D2 (SP, rem=3)  [g=-8+12=4, Manh=3, rem=3, adjSP=1(D3) ⇒ h=7, f=11]
+      (Note: Moving Up from D1 back to C1 with {D1} collected is a distinct state if revisits are allowed: g=-7, h=3+3+1=7, f=0.)</div>
+    <h4>(c) IDA* Search — First 3 CLOSED List Updates (3M)</h4>
+    <p><strong>Iteration 1:</strong> Initial threshold <code>T = f(C1) = 8</code>. Order pushed children so lowest <code>f</code> is popped first (LIFO stack).</p>
+    <ul>
+      <li><strong>Initial:</strong> <code>OPEN = [ C1(f=8) ]</code>, <code>CLOSED = [ ]</code></li>
+      <li><strong>Update 1 (Expand C1, f=8 ≤ 8):</strong> Children are <code>D1(f=0)</code>, <code>C2(f=8)</code>, <code>B1(f=20)</code>. Prune <code>B1</code> (20 &gt; 8; candidate next_T = 20).<br/>
+      <code>CLOSED = [ C1 ]</code> &nbsp;|&nbsp; <code>OPEN = [ D1(f=0), C2(f=8) ]</code></li>
+      <li><strong>Update 2 (Expand D1, f=0 ≤ 8):</strong> Child <code>D2(f=11)</code> exceeds threshold 8 → pruned (next_T = min(20,11) = 11).<br/>
+      <code>CLOSED = [ C1, D1 ]</code> &nbsp;|&nbsp; <code>OPEN = [ C2(f=8) ]</code></li>
+      <li><strong>Update 3 (Expand C2, f=8 ≤ 8):</strong> Children are <code>C3(f=-2)</code>, <code>B2(f=0)</code>, <code>D2(f=21)</code>. Prune <code>D2</code> (21 &gt; 8); push <code>B2</code> and <code>C3</code>.<br/>
+      <code>CLOSED = [ C1, D1, C2 ]</code> &nbsp;|&nbsp; <code>OPEN = [ C3(f=-2), B2(f=0) ]</code></li>
+    </ul>`
+  },
+  {
+    id: "S1-Q3", src: "S1", num: false, marks: "6M",
+    title: "[EC2 Sample 1 · Q3] Automated Quality Control System — Problem Formulation, PEAS & Environment Dimensions",
+    prompt: "Electronics factory inspects components on a conveyor belt via AI sensors (cracks, misalignments, missing solder, irregular voltages), diverts defective items to Reject bin and non-defective to Packaging, maintains logs, and raises alerts on high defect rates. Give (a) Problem formulation, (b) PEAS, (c) Environment dimensions (≤30 words justification each).",
+    answer: `<h4>(a) Complete Problem Formulation (2M)</h4>
+    <ul>
+      <li><strong>Initial State:</strong> Uninspected component enters conveyor checkpoint; defect database loaded; counters/logs initialized; diverter in default position.</li>
+      <li><strong>State Space:</strong> Component ID, checkpoint position, sensor readings (vision/alignment/solder/voltage), defect status (Unchecked/Pass/Fail), rolling defect rate, alert &amp; log state.</li>
+      <li><strong>Actions:</strong> Capture sensor readings, compare against standards DB, classify (Accept/Reject), actuate Reject diverter, allow pass to Packaging, write log entry, trigger threshold alert.</li>
+      <li><strong>Transition Model:</strong> Comparing readings against DB assigns Pass/Fail; Fail actuates diverter to Reject bin &amp; increments defect counter; Pass routes to Packaging; exceeding threshold activates alert.</li>
+      <li><strong>Goal Test:</strong> Component accurately classified &amp; routed to correct destination (Packaging or Reject), inspection logged, and alert raised iff rolling defect rate exceeds threshold.</li>
+      <li><strong>Path Cost:</strong> Minimize false negatives (shipping defective items — highest cost), false positives (scrapping good parts), inspection delay, and actuation energy.</li>
+    </ul>
+    <h4>(b) PEAS Description (2M)</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Component</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Performance Measure</strong></td><td>Defect detection accuracy (high recall/precision), zero defective shipments, low false-reject rate, conveyor throughput, timely threshold alerts.</td></tr>
+        <tr><td><strong>Environment</strong></td><td>Electronics conveyor belt, PCB/components, inspection checkpoints, Reject bin, Packaging line, standards database, factory operators.</td></tr>
+        <tr><td><strong>Actuators</strong></td><td>Pneumatic/mechanical conveyor diverters, Pass/Fail status indicators, alert alarms/notifications, database logger.</td></tr>
+        <tr><td><strong>Sensors</strong></td><td>High-resolution optical/vision cameras (cracks/solder), laser/alignment sensors, voltage/electrical probes, proximity/conveyor-speed sensors.</td></tr>
+      </tbody>
+    </table></div>
+    <h4>(c) Task Environment Dimensions (≤30 words each) (2M)</h4>
+    <ul>
+      <li><strong>Partially Observable:</strong> Sensors may suffer noise, glare, or miss internal microscopic defects hidden beneath component surfaces.</li>
+      <li><strong>Single-Agent:</strong> The QC system acts independently on passive components (or multi-agent if coordinated with upstream robotic arms).</li>
+      <li><strong>Stochastic:</strong> Sensor noise, lighting variations, and occasional mechanical diverter slips make exact outcomes uncertain.</li>
+      <li><strong>Sequential (Hybrid/Episodic per part):</strong> Per-part classification is episodic, but cumulative defect-rate logging and alert thresholds make overall operation sequential.</li>
+      <li><strong>Dynamic:</strong> Components move continuously along the conveyor belt while the system processes sensor readings.</li>
+      <li><strong>Hybrid (Continuous sensing, Discrete decisions):</strong> Sensor inputs (voltages, images) are continuous, while classification outputs (Accept/Reject) are discrete.</li>
+      <li><strong>Known:</strong> Defect standards, physical conveyor mechanics, and routing rules are pre-specified in the system database.</li>
+    </ul>`
+  },
+  {
+    id: "S1-Q4", src: "S1", num: true, marks: "7M",
+    title: "[EC2 Sample 1 · Q4] Hospital Nurse Scheduling — Genetic Algorithm (4 Chromosomes + 1 Full Iteration)",
+    prompt: "Schedule 5 nurses (N1–N5) across 3 shifts/day (M, E, N); no nurse > 5 shifts/week (Mon–Fri). Chromosome = 15-bit binary string (5 nurses × 3 shifts). (a) Show 4 random chromosomes & compute fitness. (b) Demonstrate 1 full iteration using Tournament Selection (size 2), 1-point crossover, and single bit-flip mutation with offspring fitness.",
+    answer: `<p><strong>Encoding &amp; Fitness Definition:</strong> 15 bits = 5 blocks of 3 bits <code>[N1(M,E,N) | N2(M,E,N) | N3(M,E,N) | N4(M,E,N) | N5(M,E,N)]</code>. Repeating a daily template across 5 weekdays (Mon–Fri) means any nurse assigned &gt;1 shift/day works ≥10 shifts/week (<strong>overworked</strong>).<br/>
+    Let <code>Fitness = (+10 × # covered shifts out of 3) − (10 × # uncovered shifts) − (5 × # overworked nurses)</code>. (Maximum possible fitness = <strong>30</strong>.)</p>
+    <h4>(a) Four Random Chromosomes &amp; Fitness Scores (3M)</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>15-bit Chromosome (N1..N5)</th><th>Shift Coverage (M,E,N)</th><th>Overworked (&gt;1/day)</th><th>Fitness</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C1</strong></td><td><code>100 010 001 100 000</code></td><td>M:2, E:1, N:1 (3 cov, 0 uncov)</td><td>0 nurses</td><td>30 − 0 − 0 = <strong>30</strong></td></tr>
+        <tr><td><strong>C2</strong></td><td><code>110 001 000 100 000</code></td><td>M:2, E:1, N:1 (3 cov, 0 uncov)</td><td>1 nurse (N1)</td><td>30 − 0 − 5 = <strong>25</strong></td></tr>
+        <tr><td><strong>C3</strong></td><td><code>100 110 010 000 000</code></td><td>M:2, E:2, N:0 (2 cov, 1 uncov)</td><td>1 nurse (N2)</td><td>20 − 10 − 5 = <strong>5</strong></td></tr>
+        <tr><td><strong>C4</strong></td><td><code>001 010 110 001 000</code></td><td>M:1, E:2, N:2 (3 cov, 0 uncov)</td><td>1 nurse (N3)</td><td>30 − 0 − 5 = <strong>25</strong></td></tr>
+      </tbody>
+    </table></div>
+    <h4>(b) One Full GA Iteration (4M)</h4>
+    <ol>
+      <li><strong>Tournament Selection (size k = 2):</strong> Randomly pick pairs and keep the higher-fitness individual.
+        <ul>
+          <li>Tournament 1: <code>{C1 (30), C3 (5)}</code> → <strong>Parent 1 = C1</strong> (<code>100 010 001 100 000</code>)</li>
+          <li>Tournament 2: <code>{C4 (25), C3 (5)}</code> → <strong>Parent 2 = C4</strong> (<code>001 010 110 001 000</code>)</li>
+        </ul>
+      </li>
+      <li><strong>1-Point Crossover (cut after bit 6, between N2 and N3):</strong>
+        <div class="formula-box">Parent 1:    100 010 | 001 100 000
+Parent 2:    001 010 | 110 001 000
+Offspring 1: 100 010 110 001 000  → M:2, E:2, N:1 (3 cov), N3 overworked(2) ⇒ Fitness = 25
+Offspring 2: 001 010 001 100 000  → M:1, E:1, N:2 (3 cov), 0 overworked     ⇒ Fitness = 30</div>
+      </li>
+      <li><strong>Single Bit-Flip Mutation:</strong>
+        <ul>
+          <li><strong>Offspring 1:</strong> Flip bit 8 (N3's Evening shift: <code>1 → 0</code>) → <code>100 010 100 001 000</code>.<br/>
+          Coverage: M:2, E:1, N:1 (all 3 covered); shifts/nurse = (1,1,1,1,0) → 0 overworked → <strong>New Fitness = 30</strong> (improved from 25!).</li>
+          <li><strong>Offspring 2:</strong> Flip bit 15 (N5's Night shift: <code>0 → 1</code>) → <code>001 010 001 100 001</code>.<br/>
+          Coverage: M:1, E:1, N:3 (all 3 covered); shifts/nurse = (1,1,1,1,1) → 0 overworked → <strong>New Fitness = 30</strong>.</li>
+        </ul>
+      </li>
+    </ol>`
+  },
+
+  // ---------- EC2 SAMPLE PAPER 2 ----------
+  {
+    id: "S2-Q1", src: "S2", num: false, marks: "8M",
+    title: "[EC2 Sample 2 · Q1] Turing Test, Forward vs. Backward Search & Farmer-Wolf-Goat-Cabbage",
+    prompt: "(1a) One point for & against Turing Test. (1b) Dr. Rajiv common ancestor: forward or backward? (1c) Plant species classifier: forward or backward? (1d) Farmer-Wolf-Goat-Cabbage state & node data structure. (1e) DFS or BFS preferred & why?",
+    answer: `<ul>
+      <li><strong>(1a) Turing Test:</strong>
+        <br/>• <em>For:</em> Provides a practical, objective, behavior-based operational benchmark that inherently demands NLP, knowledge representation, reasoning, and learning without debating vague philosophical definitions of "thinking".
+        <br/>• <em>Against:</em> Measures human <em>imitation/deception</em> rather than true intelligence or rationality (Searle's Chinese Room: symbol manipulation without understanding; aeronautical engineering didn't copy flapping pigeons to build airplanes).</li>
+      <li><strong>(1b) Dr. Rajiv Common Ancestor → Backward (Goal-Driven) Search:</strong> Starting from you and Dr. Rajiv and stepping backward to parents has a strict branching factor of at most <strong>2 per generation</strong> (mother, father), whereas forward search from an unknown ancestor branches explosively across all descendants.</li>
+      <li><strong>(1c) Plant Species Classifier → Forward (Data-Driven) Search:</strong> The user supplies concrete observable facts/data (leaf shape, venation, flower color, stem type) and narrows forward toward one matching species out of thousands of possible goals.</li>
+      <li><strong>(1d) Farmer-Wolf-Goat-Cabbage State &amp; Node Representation:</strong>
+        <br/>• Concise state tuple: <code>(F, W, G, C)</code> where each ∈ <code>{L, R}</code> (Left or Right river bank).
+        <br/>• <strong>Start State:</strong> <code>(L, L, L, L)</code> &nbsp;|&nbsp; <strong>Goal State:</strong> <code>(R, R, R, R)</code>.
+        <br/>• <strong>Node Data Structure:</strong>
+        <div class="formula-box">struct SearchNode {
+  state:     Tuple(F, W, G, C)   // bank location of each entity ∈ {L, R}
+  parent:    *SearchNode         // pointer to parent node (NULL for root)
+  action:    String              // e.g., "Cross_With_Goat", "Return_Alone"
+  path_cost: Integer             // g(n) = number of river crossings so far
+  depth:     Integer             // tree depth from start state
+}</div>
+      </li>
+      <li><strong>(1e) DFS vs. BFS:</strong> <strong>DFS (with cycle checking)</strong> is preferred (per official key): the safe state space is a very narrow, nearly linear chain of length 7 with minimal dead-end branching, so DFS reaches the goal expanding the <strong>fewest nodes</strong> and using linear $O(d)$ memory instead of storing entire breadth levels.</li>
+    </ul>`
+  },
+  {
+    id: "S2-Q2", src: "S2", num: true, marks: "7M",
+    title: "[EC2 Sample 2 · Q2] Uniform Cost Search Trace, Graph vs. Tree UCS & A* Subset Proof",
+    prompt: "Directed graph from A to F: A→B(3), A→C(1), B→D(3), B→E(1), C→E(2), D→F(1), E→F(3). (2a) Trace UCS from A to F. (2b) Is textbook UCS tree or graph search, and why? (2c) When h(n) ≥ ε > 0, are states expanded by A* a subset of UCS? Why or why not?",
+    answer: `<h4>(2a) Uniform Cost Search (UCS) Trace (4M)</h4>
+    <p>UCS expands the node with the lowest cumulative path cost <code>g(n)</code> using a priority queue (goal tested upon <strong>pop</strong>):</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Step</th><th>Popped Node (g)</th><th>Explored (CLOSED)</th><th>Frontier (Priority Queue) after Expansion</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>—</td><td>{}</td><td>[ A(0) ]</td></tr>
+        <tr><td>1</td><td>A (0)</td><td>{A}</td><td>[ C(1), B(3) ]</td></tr>
+        <tr><td>2</td><td>C (1)</td><td>{A, C}</td><td>[ B(3), E(3) via A→C→E ]</td></tr>
+        <tr><td>3</td><td>B (3)</td><td>{A, C, B}</td><td>[ E(3), D(6) ] <em>(B→E gives g=4 &gt; 3, ignored)</em></td></tr>
+        <tr><td>4</td><td>E (3)</td><td>{A, C, B, E}</td><td>[ D(6), F(6) via A→C→E→F ]</td></tr>
+        <tr><td>5</td><td>F (6) <strong>[GOAL]</strong></td><td>{A, C, B, E, F}</td><td><em>(Even if D(6) pops first, D→F has g=7 &gt; 6)</em></td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Optimal Path Found:</strong> <code>A → C → E → F</code> with <strong>Total Cost = 6</strong>.</p>
+    <h4>(2b) Tree Search or Graph Search? (2M)</h4>
+    <p>Textbook/class UCS is implemented as a <strong>Graph Search</strong> (maintaining an <code>explored</code> set plus replacing higher-cost duplicates in the frontier). Why: real state spaces contain cycles and multiple paths to the same node (like E via C vs. B); graph search avoids infinite loops and prevents re-expanding already-settled nodes whose optimal path cost has been finalized.</p>
+    <h4>(2c) Are A* Expanded States a Subset of UCS when h(n) ≥ ε &gt; 0? (1M)</h4>
+    <p><strong>YES (assuming $h(n)$ is admissible):</strong> Let $C^*$ be the optimal path cost. UCS expands every node with $g(n) &lt; C^*$. A* only expands nodes with $f(n) = g(n) + h(n) \le C^*$. For any non-goal node with $h(n) \ge \epsilon &gt; 0$, we have $g(n) = f(n) - h(n) \le C^* - \epsilon &lt; C^*$. Hence every non-goal node expanded by A* MUST also be expanded by UCS! <em>(Note: if $h$ is inadmissible, this guarantee breaks.)</em></p>`
+  },
+  {
+    id: "S2-Q3", src: "S2", num: true, marks: "11M",
+    title: "[EC2 Sample 2 · Q3] Black/White Sliding-Tile Puzzle — Complexity, Admissible Heuristic, A* Tree & Optimality",
+    prompt: "3 Black (B), 3 White (W), 1 blank (_). Goal: [B, B, B, _, W, W, W]. Moves: adjacent slide (cost 1); hop over 1 or 2 tiles into blank (cost = # tiles jumped). (a) Complexity measures & values. (b) Formal admissible heuristic & proof. (c) A* tree search up to depth 3 from [W, B, W, B, B, W, _]. (d) Formal optimality proof. (e) Does consistency change the solution?",
+    answer: `<h4>(a) State-Space Complexity Measures (3M)</h4>
+    <ul>
+      <li><strong>State Space Size ($|S|$):</strong> Number of unique arrangements of 3 B, 3 W, and 1 blank = <code>7! / (3! × 3! × 1!) = 5040 / 36 = <strong>140 states</strong></code>.</li>
+      <li><strong>Branching Factor ($b$):</strong> Legal moves depend on blank index (1..7): positions 1,7 → 3 moves; pos 2,6 → 4 moves; pos 3,5 → 5 moves; center pos 4 → 6 moves. Thus <code>b_max = 6</code>, <code>b_avg = (3+4+5+6+5+4+3)/7 = 30/7 ≈ 4.29</code>.</li>
+      <li><strong>Solution Depth ($d$) / Optimal Cost ($C^*$):</strong> Minimum moves/cost to transform start state to goal state.</li>
+    </ul>
+    <h4>(b) Admissible Heuristic &amp; Proof (2M)</h4>
+    <p><strong>Heuristic:</strong> <code>h(n) = total number of (W, B) inversions</code> = sum over each <code>B</code> tile of the number of <code>W</code> tiles currently on its <strong>wrong side (left)</strong> relative to goal <code>B B B _ W W W</code>.</p>
+    <p><strong>Why Admissible:</strong> An adjacent slide (cost 1) crosses 0 tiles (reduces $h$ by 0). Hopping over 1 tile (cost 1) crosses at most 1 opposite-color tile (reduces $h$ by ≤1). Hopping over 2 tiles (cost 2) crosses at most 2 opposite-color tiles (reduces $h$ by ≤2). Therefore, <strong>every unit of path cost decreases $h(n)$ by at most 1</strong>, guaranteeing $h(n) \le h^*(n)$ for all states!</p>
+    <h4>(c) A* Tree Search up to Depth 3 from Start [W B W B B W _] (3M)</h4>
+    <div class="formula-box">Depth 0: W B W B B W _   [g=0, h=1+2+2=5, f=5]  ← EXPAND #1
+ ├── Slide W6→7 (c=1): W B W B B _ W   [g=1, h=5, f=6]  ← EXPAND #2 (lowest f=6)
+ │    ├── Slide W7→6 (c=1): W B W B B W _   [g=2, h=5, f=7]
+ │    ├── Slide B5→6 (c=1): W B W B _ B W   [g=2, h=5, f=7]
+ │    ├── Hop   B4→6 (c=1): W B W _ B B W   [g=2, h=5, f=7]
+ │    └── Hop   W3→6 (c=2): W B _ B B W W   [g=3, h=1+1+1=3, f=6]  ← EXPAND #3 (lowest f=6)
+ │         ├── Hop   W1→3 (c=1): _ B W B B W W   [g=4, h=0+1+1=2, f=6]  (Best at depth 3!)
+ │         ├── Slide B2→3 (c=1): W _ B B B W W   [g=4, h=3, f=7]
+ │         ├── Slide B4→3 (c=1): W B B _ B W W   [g=4, h=3, f=7]
+ │         ├── Hop   B5→3 (c=1): W B B B _ W W   [g=4, h=3, f=7]
+ │         └── Hop   W6→3 (c=2): W B W B B _ W   [g=5, h=5, f=10]
+ ├── Hop   B5→7 (c=1): W B W B _ W B   [g=1, h=1+2+3=6, f=7]
+ └── Hop   B4→7 (c=2): W B W _ B W B   [g=2, h=1+2+3=6, f=8]</div>
+    <h4>(d) Formal Proof of A* Tree Search Optimality (2M)</h4>
+    <p>Suppose by contradiction that A* pops a suboptimal goal $G_2$ with $g(G_2) &gt; C^*$ before an optimal goal $G$ (cost $C^*$). Since $G$ has not yet been expanded, there must exist an unexpanded ancestor $n$ of $G$ currently on the frontier along the optimal path. Because $h$ is admissible ($h(n) \le h^*(n)$):</p>
+    <div class="formula-box">f(n) = g(n) + h(n) ≤ g(n) + h*(n) = C* &lt; g(G₂) = f(G₂)   (since h(G₂) = 0)</div>
+    <p>Thus $f(n) &lt; f(G_2)$, meaning A* MUST expand $n$ before $G_2$ — contradiction! Hence A* always returns an optimal solution.</p>
+    <h4>(e) Effect of Consistency (1M)</h4>
+    <p><strong>No, the optimal solution cost will not be different</strong> — it remains $C^*$ (though tie-breaking could pick an equally optimal alternate path). Consistency ensures $f(n)$ never decreases along paths and guarantees optimality for <strong>graph search</strong> without ever needing to re-open CLOSED nodes.</p>`
+  },
+  {
+    id: "S2-Q4", src: "S2", num: true, marks: "4M",
+    title: "[EC2 Sample 2 · Q4] Solving 2a + 7b − 5c + d = 0 via Genetic Algorithm (First Iteration)",
+    prompt: "Solve 2a + 7b − 5c + d = 0 where a, b, c, d ∈ [−20, 20] are integers using Genetic Algorithm. Number and title all steps and show the first complete iteration.",
+    answer: `<ol>
+      <li><strong>Step 1 — Chromosome Representation:</strong> Represent each candidate solution as a 4-integer list <code>[a, b, c, d]</code> with each gene ∈ <code>[-20, 20]</code>.</li>
+      <li><strong>Step 2 — Initialize Random Population (N = 4):</strong>
+        <code>P1 = [3, 2, 3, 1]</code>, <code>P2 = [-2, 1, 1, 3]</code>, <code>P3 = [5, -1, 2, 4]</code>, <code>P4 = [1, 3, 2, -2]</code>.</li>
+      <li><strong>Step 3 — Fitness Evaluation:</strong> Define error <code>E(x) = |2a + 7b − 5c + d|</code> and maximization fitness <code>F(x) = 1 / (1 + E(x))</code> (exact root gives <code>F = 1.0</code>).
+        <div class="formula-box">P1 [3, 2, 3, 1]:  2(3)+7(2)-5(3)+1 =  6  ⇒ E=6,  F = 1/7  = 0.143  (Prob = 14.6%)
+P2 [-2, 1, 1, 3]: 2(-2)+7(1)-5(1)+3 = 1  ⇒ E=1,  F = 1/2  = 0.500  (Prob = 51.2%)
+P3 [5, -1, 2, 4]: 2(5)+7(-1)-5(2)+4 =-3  ⇒ E=3,  F = 1/4  = 0.250  (Prob = 25.6%)
+P4 [1, 3, 2, -2]: 2(1)+7(3)-5(2)-2 = 11  ⇒ E=11, F = 1/12 = 0.083  (Prob =  8.5%)
+Sum of Fitness = 0.976</div>
+      </li>
+      <li><strong>Step 4 — Selection (Fitness-Proportionate / Roulette Wheel):</strong> Top two selected parents are <strong>P2</strong> (51.2%) and <strong>P3</strong> (25.6%).</li>
+      <li><strong>Step 5 — Crossover (1-Point Crossover after Gene 2):</strong>
+        <div class="formula-box">P2: [-2,  1 | 1, 3]   ×   P3: [ 5, -1 | 2, 4]
+Offspring 1: [-2,  1, 2, 4] ⇒ 2(-2)+7(1)-5(2)+4 = -3 (E=3, F=0.250)
+Offspring 2: [ 5, -1, 1, 3] ⇒ 2(5)+7(-1)-5(1)+3 =  1 (E=1, F=0.500)</div>
+      </li>
+      <li><strong>Step 6 — Mutation (Random Integer Perturbation):</strong> Mutate gene <code>d</code> of Offspring 2 from <code>3 → 2</code>:
+        <br/><code>Mutated O2 = [5, -1, 1, 2]</code> → <code>2(5) + 7(-1) − 5(1) + 2 = 10 − 7 − 5 + 2 = 0</code> → <strong>E = 0, Fitness = 1.000 (Exact Solution Found!)</strong></li>
+      <li><strong>Step 7 — Replacement &amp; Termination:</strong> Replace old generation with new population and terminate when <code>E = 0</code> or max generations reached.</li>
+    </ol>`
+  },
+
+  // ---------- PREVIOUS YEAR PPTX DECK ----------
+  {
+    id: "PYQ-1", src: "PYQ", num: true, marks: "9M",
+    title: "[PYQ Deck · Q1] 5×5 Flood Rescue Agent — 3-Level Tree & Full A* Search",
+    prompt: "Rescue Agent moves from Base Camp S=(X1,Y1) to Relief Shelter G=(X5,Y4) on a 5×5 grid. Costs: Normal N=+1, Energy E=−2, Goal G=+1; Waterlogged W and Blocked B are non-traversable. h(n) = Manhattan(n, G) + (# adjacent W cells). Show 3-level tree, g/h/f values, and complete A* solution path.",
+    answer: `<p><strong>Level 0–3 Search Tree &amp; Values (No Revisits):</strong></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Level</th><th>Node</th><th>Path</th><th>g(n)</th><th>Manh</th><th>Adj W</th><th>h(n)</th><th>f(n)</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>(X1,Y1) S</td><td>S</td><td>0</td><td>7</td><td>0</td><td>7</td><td><strong>7</strong></td></tr>
+        <tr><td>1</td><td>(X2,Y1) N</td><td>S→X2Y1</td><td>1</td><td>6</td><td>1</td><td>7</td><td><strong>8</strong></td></tr>
+        <tr><td>1</td><td>(X1,Y2) N</td><td>S→X1Y2</td><td>1</td><td>6</td><td>2</td><td>8</td><td><strong>9</strong></td></tr>
+        <tr><td>2</td><td>(X3,Y1) N</td><td>S→X2Y1→X3Y1</td><td>2</td><td>5</td><td>0</td><td>5</td><td><strong>7</strong></td></tr>
+        <tr><td>3</td><td>(X3,Y2) N</td><td>S→X2Y1→X3Y1→X3Y2</td><td>3</td><td>4</td><td>2</td><td>6</td><td><strong>9</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p><em>Note:</em> (X1,Y2) has no valid new children because Right=(X1,Y3) and Down=(X2,Y2) are Waterlogged (W) and Left=(X1,Y1) is already visited.</p>
+    <p><strong>A* Expansion Sequence:</strong></p>
+    <div class="formula-box">Step 0: Expand (X1,Y1)[f=7] → OPEN: (X2,Y1)[8], (X1,Y2)[9]
+Step 1: Expand (X2,Y1)[f=8] → child (X3,Y1)[g=2,h=5,f=7] → pick (X3,Y1)
+Step 2: Expand (X3,Y1)[f=7] → child (X3,Y2)[g=3,h=6,f=9]. Tie with (X1,Y2)[f=9]: break tie by lower h (6 &lt; 8) → pick (X3,Y2)!
+Step 3: Expand (X3,Y2)[f=9] → child (X4,Y2)[g=4,h=3,f=7] → pick (X4,Y2)
+Step 4: Expand (X4,Y2)[f=7] → children (X5,Y2)[g=5,h=2,f=7], (X4,Y3)[g=5,h=4,f=9] → pick (X5,Y2)
+Step 5: Expand (X5,Y2)[f=7] → child (X5,Y3) Energy [g=5-2=3, h=1, f=4] → pick (X5,Y3)
+Step 6: Expand (X5,Y3)[f=4] → child (X5,Y4) Goal [g=3+1=4, h=1, f=5], (X4,Y3)[g=4,h=4,f=8] → pick (X5,Y4) GOAL!</div>
+    <p><strong>Optimal Path:</strong> <code>(X1,Y1) → (X2,Y1) → (X3,Y1) → (X3,Y2) → (X4,Y2) → (X5,Y2) → (X5,Y3)[E] → (X5,Y4)[G]</code><br/>
+    <strong>Total Path Cost:</strong> <code>0 + 1 + 1 + 1 + 1 + 1 − 2 + 1 = <strong>4</strong></code>.</p>`
+  },
+  {
+    id: "PYQ-2", src: "PYQ", num: false, marks: "6M",
+    title: "[PYQ Deck · Q2] Autonomous Supermarket Checkout — Problem Formulation, PEAS & Environment",
+    prompt: "Supermarket chain implements cashier-less checkout using cameras, weight sensors, and RFID scanners with automatic mobile-app billing. Provide complete problem formulation, PEAS description, and environment dimensions.",
+    answer: `<ul>
+      <li><strong>Problem Formulation:</strong>
+        <ul>
+          <li><em>Initial State:</em> Customer authenticates via app at entrance, cart empty, bill = ₹0, shelves have known inventory, payment linked.</li>
+          <li><em>State Space:</em> Customer ID, store location, picked/returned items, shelf weights, camera/RFID readings, current bill, payment &amp; exit status.</li>
+          <li><em>Actions:</em> Detect pick/return via sensors, update virtual cart, recalculate bill, verify cart on exit, charge payment method, update inventory, send receipt, raise anomaly/fraud alert.</li>
+          <li><em>Transition Model:</em> Pick item → shelf weight drops + camera/RFID detect → cart adds item &amp; bill increases; Return item → reverse; Exit → finalize bill, charge, update inventory.</li>
+          <li><em>Goal Test:</em> Customer exited, all items accurately identified, payment succeeded, receipt sent, inventory updated.</li>
+          <li><em>Path Cost:</em> Minimize billing errors + checkout latency + false fraud alerts + theft/inventory mismatch + customer dissatisfaction.</li>
+        </ul>
+      </li>
+      <li><strong>PEAS:</strong> <strong>P:</strong> Accurate detection/billing, fast checkout, low theft/false alerts, CSAT. <strong>E:</strong> Aisles, shelves, items, customers, carts, gates, app, payment gateway, inventory DB. <strong>A:</strong> App bill updates, auto-charge trigger, receipts, inventory updates, gate control, staff alerts. <strong>S:</strong> Overhead cameras, shelf weight sensors, RFID scanners, entry/exit sensors, app auth.</li>
+      <li><strong>Environment:</strong> Partially observable (occlusions/sensor misses), Multi-agent (many shoppers/staff), Stochastic (human unpredictability/sensor noise), Sequential (earlier picks affect final bill), Dynamic (shoppers move continuously), Hybrid/Mostly Continuous (tracking/weights continuous; item IDs discrete), Mostly Known (store rules known, human behavior uncertain).</li>
+    </ul>`
+  },
+
+  // ---------- EXTRA SYLLABUS-COMPLETE QUESTIONS (TOPICS 1–8) ----------
+  {
+    id: "SYL-1", src: "SYL", num: false, marks: "6M",
+    title: "[Topic 1] Selecting the Right Agent Architecture (Reflex, Model, Goal, Utility, Learning)",
+    prompt: "Compare the 5 basic agent architectures and recommend the best one for (i) a thermostat, (ii) a GPS navigation app balancing travel time vs. toll cost vs. safety, and (iii) an autonomous drone operating in unknown changing weather.",
+    answer: `<ul>
+      <li><strong>(i) Thermostat → Simple Reflex Agent:</strong> Fully observable temperature percept maps directly via condition-action rules (<code>if temp &lt; 22°C → heat ON</code>).</li>
+      <li><strong>(ii) GPS Navigation App → Utility-Based Agent:</strong> Multiple competing objectives (shortest time, lowest toll, highest safety) require a numeric <em>utility function</em> to express trade-offs rather than a binary goal test.</li>
+      <li><strong>(iii) Autonomous Drone in Unknown Weather → Learning Agent (with Model &amp; Utility):</strong> Needs a <em>Critic</em> (evaluates flight stability), <em>Learning Element</em> (adapts wind/battery models), <em>Performance Element</em> (executes flight actions), and <em>Problem Generator</em> (explores safe maneuvers).</li>
+    </ul>`
+  },
+  {
+    id: "SYL-2", src: "SYL", num: true, marks: "6M",
+    title: "[Topic 2] Comparing BFS, DFS, UCS, IDS & GBFS vs. A* on a Weighted Graph",
+    prompt: "Graph: S→A(2), S→B(5), A→C(6), B→C(1), C→G(2). Heuristics: h(S)=6, h(A)=5, h(B)=2, h(C)=1, h(G)=0. Trace GBFS vs. A* from S to G and check whether h is admissible and consistent.",
+    answer: `<p><strong>True Optimal Costs $h^*(n)$ to G:</strong> $h^*(G)=0$, $h^*(C)=2$, $h^*(B)=1+2=3$, $h^*(A)=6+2=8$, $h^*(S)=\min(2+8, 5+3)=8$.</p>
+    <ul>
+      <li><strong>Admissibility Check ($h(n) \le h^*(n)$):</strong> S: 6≤8 ✓, A: 5≤8 ✓, B: 2≤3 ✓, C: 1≤2 ✓, G: 0≤0 ✓ → <strong>Admissible!</strong></li>
+      <li><strong>Consistency Check ($h(n) \le c(n,n') + h(n')$):</strong>
+        S→A: 6 ≤ 2+5=7 ✓; S→B: 6 ≤ 5+2=7 ✓; A→C: 5 ≤ 6+1=7 ✓; B→C: 2 ≤ 1+1=2 ✓; C→G: 1 ≤ 2+0=2 ✓ → <strong>Consistent!</strong></li>
+    </ul>
+    <div class="formula-box">GBFS (f = h):
+  Start S(h=6) → children A(5), B(2) → pick B(2) → child C(1) → child G(0).
+  GBFS Path: S → B → C → G (cost 8). (Here GBFS got lucky; if S→B cost 10, GBFS would STILL pick B and return suboptimal cost 13!)
+
+A* (f = g + h):
+  Pop S(g=0,h=6,f=6) → OPEN: A(2+5=7), B(5+2=7)
+  Pop A(f=7)         → OPEN: B(7), C_via_A(8+1=9)
+  Pop B(f=7)         → child C_via_B(6+1=7) updates C! OPEN: C(7)
+  Pop C(f=7)         → child G(8+0=8) → OPEN: G(8)
+  Pop G(f=8) [GOAL]  → Optimal Path: S → B → C → G (Cost = 8).</div>`
+  },
+  {
+    id: "SYL-3", src: "SYL", num: true, marks: "6M",
+    title: "[Topic 2 · Webinar] Recursive Best-First Search (RBFS) Step-by-Step Trace",
+    prompt: "Explain how RBFS achieves O(bd) memory while mimicking A*, and trace RBFS on: S→A(2, h=4), S→B(3, h=2); A→G(5, h=0); B→C(4, h=5), B→D(2, h=1); D→G(2, h=0). Start h(S)=5.",
+    answer: `<p><strong>Core Mechanism:</strong> RBFS tracks <code>f_limit</code> = the best alternative $f$-value from any ancestor. When the current best child exceeds <code>f_limit</code>, RBFS unwinds recursion and <strong>stores the backed-up best child $f$-value onto the abandoned parent node</strong> before switching to the alternative branch.</p>
+    <div class="formula-box">1. Start S (f_limit = ∞): children A(f=2+4=6), B(f=3+2=5).
+   Best = B(5), Alternative = A(6). Recurse into B with f_limit = min(∞, 6) = 6.
+
+2. Expand B (g=3, f_limit=6): children C(f=7+5=12), D(f=5+1=6).
+   Best = D(6) ≤ f_limit(6)! Alternative = C(12). Recurse into D with f_limit = min(6, 12) = 6.
+
+3. Expand D (g=5, f_limit=6): child G(f=7+0=7).
+   Best = G(7) &gt; f_limit(6)! UNWIND: update D.f = 7, return failure.
+   Back at B: children now D(7), C(12). Best = D(7) &gt; f_limit(6)! UNWIND: update B.f = 7, return failure.
+
+4. Back at S: children now A(6), B(7). Best = A(6), Alt = B(7). Recurse into A with f_limit = 7.
+5. Expand A (g=2, f_limit=7): child G(f=2+5+0=7) ≤ f_limit(7) → Pop G(7) GOAL FOUND!
+   Optimal Path: S → A → G (Cost = 7). (Both S→A→G and S→B→D→G have optimal cost 7!)</div>`
+  },
+  {
+    id: "SYL-4", src: "SYL", num: true, marks: "7M",
+    title: "[Topic 3 · CS#4 Exercise] Relaxed Problems (Warehouse Keys/Packages) & Effective Branching Factor",
+    prompt: "(a) In the CS#4 Warehouse Key/Package problem (packages at C,F,G; keys K1@B, K2@E; exit X), evaluate 4 relaxations: R1 (ignore locked doors), R2 (shortest distance to exit only), R3 (collect packages instantly in same component), R4 (MST connecting uncollected packages & exit). Identify weakest & strongest and explain why relaxed costs are admissible. (b) If A* generates N=14 nodes to find a solution at depth d=3, verify whether b* = 2.",
+    answer: `<h4>(a) Relaxed Problems Analysis (CS#4 Exercise 2)</h4>
+    <ul>
+      <li><strong>R1 (Ignore locked doors):</strong> Removes key-prerequisite constraints on corridors (B–D) and (E–F). Still requires visiting all uncollected packages AND reaching X → <strong>Strongest heuristic</strong> (closest to original problem!).</li>
+      <li><strong>R2 (Shortest distance from current room to X only):</strong> Removes both locked-door AND package-collection constraints → <strong>Weakest heuristic</strong> (ignores all remaining packages).</li>
+      <li><strong>R3 (Instant package pickup in same component):</strong> Removes travel cost to packages while keeping door/exit connectivity constraints.</li>
+      <li><strong>R4 (MST over uncollected packages + exit):</strong> Ignores current robot location and locked doors; estimates minimum spanning tree cost connecting remaining goals (stronger than R2 when multiple packages remain).</li>
+      <li><strong>Why Admissible:</strong> Removing constraints creates a <em>superset</em> of valid paths—every valid solution to the original problem remains valid in the relaxed problem. Thus the optimal relaxed cost can never exceed the true optimal cost ($h_{\text{relaxed}}(n) \le h^*(n)$).</li>
+    </ul>
+    <h4>(b) Effective Branching Factor ($b^*$) Verification</h4>
+    <div class="formula-box">Formula:  N + 1 = 1 + b* + (b*)² + (b*)³
+Check b* = 2:  1 + 2 + 4 + 8 = 15  =  14 + 1  ✓
+Therefore, the effective branching factor is exactly b* = 2.0!</div>`
+  },
+  {
+    id: "SYL-5", src: "SYL", num: false, marks: "5M",
+    title: "[Topic 3] Pattern Databases, Landmarks & Supervised Learned Heuristics (CNNs)",
+    prompt: "(a) How do Pattern Databases and Landmarks generate admissible heuristics? (b) Explain the CS#4 paper architecture for learning heuristics h(s, θ) on grid puzzles (Sokoban, Sliding Tile) and state one key trade-off vs. hand-crafted admissible heuristics.",
+    answer: `<ul>
+      <li><strong>Pattern Databases (PDBs):</strong> Abstract a puzzle to a subset of tiles (e.g., tiles 1–4 in 15-puzzle), run backward BFS from the goal to precompute exact optimal costs of solving that subproblem, and store them in a lookup table. Disjoint PDBs (counting only moves of each subset) can be summed while staying admissible.</li>
+      <li><strong>Landmarks:</strong> Pick well-spaced landmark states $L$ and precompute exact distances $d(v, L)$ to all nodes. By triangle inequality, $h(n) = \max_L |d(n, L) - d(G, L)|$ is provably admissible and informs large road graphs.</li>
+      <li><strong>Learned Heuristics $h(s, \theta)$ (CS#4 Paper):</strong> Grid states $s$ (Sokoban, Maze with Teleports, Sliding Tile) are fed into a neural network with <strong>7 Conv layers → 4 CoAt (Convolution + Attention) blocks → Mean Pooling → Fully Connected scalar output</strong>, trained via supervised learning on solved trajectory costs.</li>
+      <li><strong>Trade-off:</strong> Learned heuristics drastically reduce node expansions in A* and GBFS without manual domain engineering, <em>but</em> neural predictions can occasionally overestimate $h^*(n)$ (losing strict admissibility/optimality) and incur higher per-node GPU/CPU evaluation time.</li>
+    </ul>`
+  },
+  {
+    id: "SYL-6", src: "SYL", num: true, marks: "6M",
+    title: "[Topic 4 · CS#5 Exercise] Hill Climbing Traps & Local Beam Search (k = 3) Numerical",
+    prompt: "(a) Differentiate Local Maximum, Plateau (Shoulder vs. Flat Local Max), and Ridge in Hill Climbing, and give remedies. (b) CS#5 Exercise: Local Beam Search has k=3 with current states S1(12), S2(15), S3(10) and combined successors A(16), B(11), C(14), D(18), E(13), F(17). If maximizing, which 3 states form the next beam? How does this differ from 3 parallel Random-Restart Hill Climbers?",
+    answer: `<h4>(a) Hill Climbing Traps &amp; Remedies</h4>
+    <ul>
+      <li><strong>Local Maximum:</strong> Peak higher than immediate neighbors but lower than global peak → Remedy: <em>Random-Restart HC</em> or <em>Simulated Annealing</em>.</li>
+      <li><strong>Plateau:</strong> Flat area with equal-valued neighbors (a <em>flat local max</em> has no uphill exit; a <em>shoulder</em> does) → Remedy: Allow bounded <em>sideways moves</em> (e.g., max 100 steps) to cross shoulders.</li>
+      <li><strong>Ridge:</strong> Diagonal sequence of local peaks inaccessible by single-axis moves → Remedy: Multi-step / diagonal operators or stochastic moves.</li>
+    </ul>
+    <h4>(b) Local Beam Search (k = 3) Solution</h4>
+    <p>Local Beam Search pools ALL successors of the current $k=3$ states and selects the <strong>top $k=3$ overall</strong>:</p>
+    <div class="formula-box">Successors sorted descending: D(18), F(17), A(16), C(14), E(13), B(11)
+Next Beam (top k=3):  { D(18), F(17), A(16) }</div>
+    <p><strong>Difference from 3 Parallel Random Restarts:</strong> In 3 independent HC runs, each climber only picks from its <em>own</em> children—a climber stuck in a weak region keeps searching there. In Local Beam Search, all $k$ threads share a global pool, so if all 3 top successors came from S2, the entire beam immediately concentrates on S2's promising region!</p>`
+  },
+  {
+    id: "SYL-7", src: "SYL", num: false, marks: "5M",
+    title: "[Topic 4] Online Search Agents vs. Offline Search (Unknown Environments)",
+    prompt: "Compare Online Search and Offline Search. Why can standard A* not run directly as an online agent in an unknown building, and what challenges do Online Search agents face?",
+    answer: `<ul>
+      <li><strong>Offline vs. Online:</strong> Offline search (BFS, A*, HC) assumes a complete, known model upfront and outputs a full plan before acting. Online search agents (e.g., Online DFS, LRTA*) do not know the map in advance—they interleave computation, physical movement, and sensing, discovering states and edges dynamically.</li>
+      <li><strong>Why A* Fails Online:</strong> A* jumps freely between distant frontier nodes anywhere in the search tree; a physical robot cannot teleport between distant corridors without paying real physical traversal cost.</li>
+      <li><strong>Key Online Challenges:</strong> (1) <strong>Irreversible actions / Dead ends</strong> (cannot guarantee completeness if a move traps the agent), (2) <strong>Competitive Ratio</strong> (actual path cost / optimal offline cost), (3) <strong>Safely explorable environments</strong> and balancing exploration vs. goal progress.</li>
+    </ul>`
+  },
+  {
+    id: "SYL-8", src: "SYL", num: true, marks: "7M",
+    title: "[Topic 5 · CS#6 Worked TSP] Ant Colony Optimization (ACO) Transition Probability & Pheromone Update",
+    prompt: "From CS#6 TSP example: Ant starts at City 4. Distances from 4: d41=69, d42=28, d43=72, d45=49. Pheromones: τ41=0.35, τ42=0.39, τ43=0.32, τ45=0.68. Given α=0.5, β=0.75, ρ=0.1, Q=100: (a) Compute transition weights & probabilities from City 4 and pick the next city. (b) Update pheromone τ42 using step cost d42=28.",
+    answer: `<h4>(a) Next Transition Probabilities from City 4</h4>
+    <div class="formula-box">Compute attractiveness w_4j = (τ_4j)^0.5 · (1 / d_4j)^0.75:
+• To City 1: √0.35 × (1/69)^0.75 = 0.5916 × 0.04178 = 0.02472
+• To City 2: √0.39 × (1/28)^0.75 = 0.6245 × 0.08214 = 0.05130  (HIGHEST!)
+• To City 3: √0.32 × (1/72)^0.75 = 0.5657 × 0.04047 = 0.02289
+• To City 5: √0.68 × (1/49)^0.75 = 0.8246 × 0.05403 = 0.04455
+Sum Σ w_4h = 0.02472 + 0.05130 + 0.02289 + 0.04455 = 0.14346
+
+Probabilities P_4j = w_4j / 0.14346:
+• P_41 = 0.1723 (17.2%)
+• P_42 = 0.3576 (35.8%)  ← Maximum! Ant moves 4 → 2.
+• P_43 = 0.1596 (16.0%)
+• P_45 = 0.3105 (31.1%)</div>
+    <h4>(b) Pheromone Update on Traversed Edge (4, 2)</h4>
+    <div class="formula-box">Δτ_42 = Q / d_42 = 100 / 28 = 3.5714
+τ_42^(new) = (1 − ρ) · τ_42^(old) + Δτ_42
+           = (1 − 0.1) × 0.39 + 3.5714
+           = 0.351 + 3.5714 = <strong>3.9224</strong>
+(Non-traversed edges only evaporate: τ_new = 0.9 × τ_old.)</div>`
+  },
+  {
+    id: "SYL-9", src: "SYL", num: false, marks: "6M",
+    title: "[Topic 6 · CS#7] Neural Architecture Search — NEAT vs. DeepNEAT vs. CoDeepNEAT",
+    prompt: "Explain the progression from NEAT to DeepNEAT to CoDeepNEAT. Describe Blueprints, Modules, Innovation Numbers, Speciation, and Bilevel Optimization in CoDeepNEAT.",
+    answer: `<ul>
+      <li><strong>NEAT:</strong> Evolves both weights and neuron-level topology starting from minimal structures. Uses <strong>Innovation Numbers</strong> (historical markings for every structural mutation so crossover aligns matching genes accurately) and <strong>Speciation</strong> (groups similar topologies into species so new mutations aren't killed off before their weights optimize). <em>Limitation:</em> Cannot scale to deep networks with millions of parameters.</li>
+      <li><strong>DeepNEAT:</strong> Represents each graph node as a whole <em>layer</em> (Conv/Pool/Dense + hyperparameters) instead of a single neuron, and trains weights via <strong>backpropagation</strong>. <em>Limitation:</em> Produces chaotic, unstructured, non-reusable architectures.</li>
+      <li><strong>CoDeepNEAT (Co-evolving DeepNEAT):</strong> Solves DeepNEAT's lack of structure via <strong>two co-evolving populations</strong>:
+        <ol>
+          <li><strong>Blueprints (Macro-Architecture):</strong> High-level graph whose nodes reference <em>Module Species</em>.</li>
+          <li><strong>Modules (Micro-Architecture):</strong> Small reusable neural building blocks (e.g., Conv 3×3 → BatchNorm → ReLU).</li>
+        </ol>
+      </li>
+      <li><strong>Bilevel Optimization:</strong> Outer loop uses <strong>Evolution</strong> (selection, crossover, mutation, speciation) to optimize architecture DNA; inner loop uses <strong>Gradient Descent (Backprop)</strong> to optimize weights, returning validation accuracy (or BLEU) as fitness to both the Blueprint and its constituent Modules.</li>
+    </ul>`
+  },
+  {
+    id: "SYL-10", src: "SYL", num: true, marks: "6M",
+    title: "[Topic 7 · CS#7 Exercise] Minimax & Static Evaluation Function (Castle Battle Game)",
+    prompt: "In the CS#7 Castle Battle Game, static evaluation is Eval(s) = 3·SoldierAdv + 2·GateDamage + 4·MAXSafety + 2·SupplyControl. Leaf values: L1(2,3,2,0), L2(1,4,0,1), M1(3,2,3,0), M2(1,3,1,2), R1(2,2,2,1), R2(0,5,0,1). Root is MAX with 3 MIN children: L={L1,L2}, M={M1,M2}, R={R1,R2}. Compute all leaf scores and find MAX's optimal move via Minimax.",
+    answer: `<h4>Step 1 — Static Evaluation of All 6 Leaves</h4>
+    <div class="formula-box">Eval(s) = 3(Sol) + 2(Gate) + 4(Safe) + 2(Sup)
+• L1: 3(2) + 2(3) + 4(2) + 2(0) = 6 + 6 + 8 + 0 = <strong>20</strong>
+• L2: 3(1) + 2(4) + 4(0) + 2(1) = 3 + 8 + 0 + 2 = <strong>13</strong>
+• M1: 3(3) + 2(2) + 4(3) + 2(0) = 9 + 4 + 12 + 0 = <strong>25</strong>
+• M2: 3(1) + 2(3) + 4(1) + 2(2) = 3 + 6 + 4 + 4 = <strong>17</strong>
+• R1: 3(2) + 2(2) + 4(2) + 2(1) = 6 + 4 + 8 + 2 = <strong>20</strong>
+• R2: 3(0) + 2(5) + 4(0) + 2(1) = 0 + 10 + 0 + 2 = <strong>12</strong></div>
+    <h4>Step 2 — Minimax Backup</h4>
+    <div class="formula-box">MIN Layer:
+  L = min(20, 13) = 13
+  M = min(25, 17) = 17
+  R = min(20, 12) = 12
+
+MAX Root = max(13, 17, 12) = <strong>17</strong></div>
+    <p><strong>Decision:</strong> MAX chooses <strong>Middle Branch (M)</strong> for a guaranteed minimax score of <strong>17</strong>.</p>`
+  },
+  {
+    id: "SYL-11", src: "SYL", num: true, marks: "8M",
+    title: "[Topic 8 · CS#8] Alpha–Beta Pruning Trace (Identifying Alpha vs. Beta Cutoffs & Move Ordering)",
+    prompt: "3-ply game tree: Root MAX(A) has MIN children B, C. B has MAX children D={3, 5}, E={6, 9}. C has MAX children F={1, 2}, G={0, -1}. Trace Alpha-Beta left-to-right, list EVERY pruned leaf and whether it is an α-cutoff or β-cutoff, and state best-case complexity.",
+    answer: `<div class="formula-box">Init at A(MAX): α = -∞, β = +∞
+1. Descend A → B(MIN, α=-∞, β=+∞) → D(MAX, α=-∞, β=+∞):
+   • Leaf 3: D updates α = max(-∞, 3) = 3
+   • Leaf 5: D updates α = max(3, 5) = 5  ⇒ D returns 5 to B.
+2. At B(MIN): β = min(+∞, 5) = 5. Descend to E(MAX, α=-∞, β=5):
+   • Leaf 6: E updates α = max(-∞, 6) = 6.
+   • Check β ≤ α: 5 ≤ 6 is TRUE! ⇒ <strong>BETA CUTOFF at E (MAX node)!</strong>
+   • <strong>Pruned: Leaf 9</strong> (MIN at B already has 5 and will never pick E ≥ 6).
+   • E returns 6 → B stays min(5, 6) = 5 → B returns 5 to A.
+3. At A(MAX): α = max(-∞, 5) = 5. Descend to C(MIN, α=5, β=+∞) → F(MAX, α=5, β=+∞):
+   • Leaf 1: F value = 1 (α stays 5)
+   • Leaf 2: F value = 2 ⇒ F returns 2 to C.
+4. At C(MIN): β = min(+∞, 2) = 2.
+   • Check β ≤ α: 2 ≤ 5 is TRUE! ⇒ <strong>ALPHA CUTOFF at C (MIN node)!</strong>
+   • <strong>Pruned: Entire subtree G (Leaves 0 and -1)</strong> (MAX at A already has 5 and will never pick C ≤ 2).
+5. Root A(MAX) returns <strong>5</strong> (Move: A → B).</div>
+    <ul>
+      <li><strong>Pruned Nodes:</strong> Leaf <code>9</code> (<strong>β-cutoff</strong> at MAX node E) and entire subtree <code>G = {0, -1}</code> (<strong>α-cutoff</strong> at MIN node C).</li>
+      <li><strong>Move Ordering Complexity:</strong> Perfect move ordering reduces time from $O(b^m)$ to <strong>$O(b^{m/2})$</strong> (doubling searchable depth!).</li>
+    </ul>`
+  },
+  {
+    id: "SYL-12", src: "SYL", num: true, marks: "6M",
+    title: "[Topic 8 · CS#8] Monte Carlo Tree Search (MCTS) — 4 Phases & UCB1 Numerical",
+    prompt: "(a) Explain the 4 phases of MCTS. (b) Root has N=20 visits with 3 children: A (w=6, n=10), B (w=4, n=6), C (w=1, n=4). Using UCB1 with C = √2 ≈ 1.414 (ln 20 ≈ 2.996), which child is selected next? What if a 4th child D has n=0? If rollout from chosen child yields a Win (+1), show backpropagation updates.",
+    answer: `<h4>(a) Four Phases of MCTS</h4>
+    <ol>
+      <li><strong>Selection:</strong> Start at root and descend via UCB1 until reaching a node with untried actions.</li>
+      <li><strong>Expansion:</strong> Create a new child node for an unexplored legal move.</li>
+      <li><strong>Simulation (Rollout):</strong> Play fast random/heuristic moves to a terminal game outcome.</li>
+      <li><strong>Backpropagation:</strong> Propagate win/loss outcome back up to root, updating $w_i$ and $n_i$ on every node along the path.</li>
+    </ol>
+    <h4>(b) UCB1 Calculation (C = 1.414, ln(20) = 2.996)</h4>
+    <div class="formula-box">UCB1(i) = (w_i / n_i) + 1.414 × √(2.996 / n_i)
+
+• Child A: 6/10 + 1.414 × √(2.996/10) = 0.600 + 1.414(0.5474) = 0.600 + 0.774 = <strong>1.374</strong>
+• Child B: 4/6  + 1.414 × √(2.996/6)  = 0.667 + 1.414(0.7066) = 0.667 + 0.999 = <strong>1.666</strong>  ← HIGHEST!
+• Child C: 1/4  + 1.414 × √(2.996/4)  = 0.250 + 1.414(0.8654) = 0.250 + 1.224 = <strong>1.474</strong></div>
+    <ul>
+      <li><strong>Selected Child:</strong> <strong>Child B</strong> (highest UCB1 = 1.666; balances best win rate 66.7% with moderate exploration bonus).</li>
+      <li><strong>If Child D has n = 0:</strong> Division by 0 gives <code>UCB1(D) = +∞</code>, so <strong>D is selected immediately</strong> to ensure every move is tried at least once.</li>
+      <li><strong>Backpropagation (Win = +1 from B):</strong> New child under B → <code>(w=1, n=1)</code>; Child B → <code>(w=5, n=7)</code>; Root → <code>(w_root+1, N=21)</code>.</li>
+    </ul>`
+  }
+];
+
+// ================= DATA: 20 PRACTICE MCQs =================
+const QUIZ = [
+  { q: "[T1] Which of the four AI approaches is the central focus of Russell & Norvig and BITS ZG557?", opts: ["Thinking Humanly", "Acting Humanly", "Thinking Rationally", "Acting Rationally (Rational Agents)"], ans: 3, exp: "Acting Rationally builds rational agents that maximize expected performance—it is more general than logic alone and more scientifically formalizable than imitating humans." },
+  { q: "[T1] Which capability is NOT part of the standard (text-only) Turing Test, but IS required for the Total Turing Test?", opts: ["Natural Language Processing", "Automated Reasoning", "Computer Vision & Robotics", "Machine Learning"], ans: 2, exp: "Standard Turing Test needs NLP, Knowledge Representation, Automated Reasoning, and ML. Total Turing Test adds Computer Vision and Robotics." },
+  { q: "[T1] A timed chess game where the board stays still while you think, but your remaining clock ticks down, is classified as:", opts: ["Static", "Semidynamic", "Dynamic", "Episodic"], ans: 1, exp: "In a semidynamic environment, the world state itself does not change while deliberating, but the agent's performance score changes with elapsed time." },
+  { q: "[T1] Which agent architecture is the simplest one capable of handling a partially observable environment?", opts: ["Simple Reflex Agent", "Model-Based Reflex Agent", "Table-Driven Agent", "Random Agent"], ans: 1, exp: "A Model-Based Reflex Agent maintains an internal state updated via transition and sensor models to track unobserved aspects of the world." },
+  { q: "[T2] Why does Uniform Cost Search (UCS) perform the goal test when a node is POPPED from the frontier rather than when generated?", opts: ["To save RAM", "Because a shorter path to the goal may still exist in the priority queue", "Because UCS uses a LIFO stack", "To make UCS non-optimal"], ans: 1, exp: "The first path generated to a goal could be suboptimal; popping the minimum-g node guarantees no cheaper path remains." },
+  { q: "[T2] Which uninformed search combines BFS's completeness & optimality (unit costs) with DFS's linear O(bd) space complexity?", opts: ["Uniform Cost Search", "Depth-Limited Search", "Iterative Deepening Search (IDS)", "Greedy Best-First Search"], ans: 2, exp: "IDS runs DFS with depth limits 0, 1, 2, ... achieving O(b^d) time, O(bd) space, completeness, and optimality for unit step costs." },
+  { q: "[T2] For A* Graph Search to guarantee optimality without re-opening CLOSED nodes, the heuristic h(n) must be:", opts: ["Zero everywhere", "Consistent (Monotonic)", "Greater than h*(n)", "Non-deterministic"], ans: 1, exp: "Consistency (h(n) ≤ c(n,a,n') + h(n')) ensures f(n) is non-decreasing along paths, so the first time A* pops any node, its optimal path is already found." },
+  { q: "[T2] In IDA*, how is the f-threshold updated for the next iteration if the goal is not found?", opts: ["Increment previous threshold by +1", "Double the previous threshold", "Set it to the minimum f(n) among all nodes pruned in the previous iteration", "Set it to the maximum h(n) in the graph"], ans: 2, exp: "IDA* sets the next cutoff to the smallest f-value that exceeded the current threshold, ensuring minimal wasted work and optimality." },
+  { q: "[T2] What does RBFS do when the current best child exceeds f_limit and recursion unwinds?", opts: ["Deletes the parent forever", "Replaces the parent's f-value with the best backed-up f-value of its forgotten children", "Restarts from the root randomly", "Switches to Breadth-First Search"], ans: 1, exp: "Backing up the best forgotten child's f-value lets RBFS remember how promising that subtree is while keeping space at O(bd)." },
+  { q: "[T3] If h₁(n) and h₂(n) are both admissible heuristics, which combination is ALWAYS admissible and dominates both?", opts: ["h₁(n) + h₂(n)", "min(h₁(n), h₂(n))", "max(h₁(n), h₂(n))", "h₁(n) × h₂(n)"], ans: 2, exp: "max(h₁, h₂) never exceeds h*(n) since both are ≤ h*(n), and it is at least as large (informed) as either one alone." },
+  { q: "[T3] Why is the exact optimal cost of a relaxed problem ALWAYS an admissible heuristic for the original problem?", opts: ["Relaxed problems have fewer states", "Removing constraints makes every original valid path still valid, so relaxed optimal cost ≤ original optimal cost", "Relaxed problems always have h = 0", "It uses Manhattan distance"], ans: 1, exp: "Adding edges / dropping constraints can only keep or shorten shortest paths, guaranteeing a true lower bound." },
+  { q: "[T3] In the CS#4 supervised learned-heuristic paper for grid puzzles, what layers make up the heuristic network h(s, θ)?", opts: ["RNN + LSTM + Softmax", "7 Conv layers + 4 CoAt (Conv+Attention) blocks + Mean Pooling + FC", "Decision Tree + Random Forest", "Single Perceptron"], ans: 1, exp: "The paper uses 7 convolution layers, 4 CoAt blocks, mean pooling, and a fully connected layer producing a scalar heuristic value." },
+  { q: "[T4] How does Local Beam Search with parameter k differ from running k independent Random-Restart Hill Climbers in parallel?", opts: ["They are mathematically identical", "Local Beam Search pools all successors of all k states and keeps the global top k, sharing information", "Local Beam Search uses O(b^d) memory", "Random-Restart Hill Climbing never restarts"], ans: 1, exp: "Local Beam Search shares information across all k states so search effort concentrates where the best successors appear." },
+  { q: "[T4] Which Hill Climbing variant guarantees finding the global optimum with probability approaching 1 (given enough time)?", opts: ["Steepest-Ascent Hill Climbing", "First-Choice Hill Climbing", "Random-Restart Hill Climbing", "Deterministic Greedy HC"], ans: 2, exp: "Random-Restart Hill Climbing escapes local maxima and plateaus by starting fresh from random states." },
+  { q: "[T5] In Ant Colony Optimization (ACO), what happens if pheromone importance α = 0 while β > 0?", opts: ["Search ignores edge cost completely", "Algorithm reduces to a stochastic greedy heuristic search ignoring pheromone trails", "Pheromones evaporate to infinity", "Ants stop moving"], ans: 1, exp: "When α = 0, (τ_ij)^0 = 1, eliminating pheromone influence and relying strictly on heuristic visibility η_ij = 1/d_ij." },
+  { q: "[T5] Which optimization algorithm is best suited for continuous real-valued function optimization using velocity, pBest, and gBest?", opts: ["Ant Colony Optimization (ACO)", "Particle Swarm Optimization (PSO)", "Iterative Deepening A*", "Alpha-Beta Pruning"], ans: 1, exp: "PSO operates in continuous spaces using particle velocity/position vectors guided by pBest and gBest, whereas ACO constructs discrete graph paths." },
+  { q: "[T6] In NEAT and CoDeepNEAT, what problem do Innovation Numbers solve?", opts: ["Exploding gradients", "Aligning matching structural genes during crossover (competing conventions)", "Overfitting on test data", "GPU memory fragmentation"], ans: 1, exp: "Assigning unique global innovation numbers to new structural mutations allows meaningful crossover alignment between differing topologies." },
+  { q: "[T6] How does CoDeepNEAT improve over DeepNEAT?", opts: ["Eliminates backpropagation completely", "Co-evolves two separate populations—Blueprints (macro) and Modules (micro)—to build structured, reusable deep networks", "Uses only 1-layer perceptrons", "Replaces evolution with BFS"], ans: 1, exp: "Separating evolution into Blueprints and reusable Modules solves DeepNEAT's unstructured random graph problem while using backprop for weights." },
+  { q: "[T8] With optimal move ordering, Alpha-Beta Pruning reduces Minimax time complexity from O(b^m) to:", opts: ["O(bm)", "O(b^(m/2))", "O(log b)", "O(m^2)"], ans: 1, exp: "Perfect move ordering cuts the exponent in half to O(b^(m/2)), effectively doubling the depth searchable in the same time." },
+  { q: "[T8] In MCTS UCB1 = (w_i / n_i) + C·√(ln(N) / n_i), what do the first and second terms represent respectively?", opts: ["Exploration; Exploitation", "Exploitation (win rate); Exploration (uncertainty bonus)", "Depth; Branching factor", "Pheromone; Heuristic"], ans: 1, exp: "w_i / n_i exploits nodes with high observed win rates, while C·√(ln(N)/n_i) boosts rarely visited nodes to ensure exploration." }
+];
+
+// ================= STATE & PERSISTENCE =================
+let currentTab = 'overview';
+let currentFilter = 'ALL';
+let allHidden = false;
+let mastered = JSON.parse(localStorage.getItem('zg557_aci_mastered') || '{}');
+let quizState = {};
+
+// ================= RENDER QUESTIONS =================
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  const filtered = QUESTIONS.filter(item => {
+    if (currentFilter === 'ALL') return true;
+    if (currentFilter === 'NUM') return item.num;
+    return item.src === currentFilter;
+  });
+
+  const srcLabels = { S1: 'EC2 Sample 1', S2: 'EC2 Sample 2', PYQ: 'PYQ Deck', SYL: 'Syllabus Extra' };
+  const srcClass = { S1: 's1', S2: 's2', PYQ: 'pyq', SYL: 'syl' };
+
+  container.innerHTML = filtered.map(item => {
+    const isMastered = !!mastered[item.id];
+    return `
+      <article class="qa-card ${allHidden ? 'collapsed' : ''} ${isMastered ? 'mastered' : ''}" data-qid="${item.id}" data-search="${(item.id + ' ' + item.title + ' ' + item.prompt + ' ' + item.answer).replace(/<[^>]+>/g,' ').toLowerCase()}">
+        <div class="qa-head" onclick="toggleQA('${item.id}')">
+          <div style="flex:1;min-width:0;">
+            <div class="qa-meta">
+              <span class="tag ${srcClass[item.src]}">${srcLabels[item.src]} · ${item.id}</span>
+              <span class="tag">${item.marks}</span>
+              ${item.num ? '<span class="tag num">Numerical / Trace</span>' : '<span class="tag">Conceptual</span>'}
+              ${isMastered ? '<span class="tag" style="background:var(--success-soft);color:var(--success);">✓ Mastered</span>' : ''}
+            </div>
+            <p class="qa-q">${item.title}</p>
+          </div>
+          <span class="qa-toggle">${allHidden ? 'Show ▾' : 'Hide ▴'}</span>
+        </div>
+        <div class="qa-body">
+          <p style="font-size:14px;color:var(--text-muted);margin:12px 0 10px;padding:10px 12px;background:var(--surface-2);border-radius:8px;"><strong>Question:</strong> ${item.prompt}</p>
+          <div class="qa-ans">${item.answer}</div>
+          <label class="master-check">
+            <input type="checkbox" ${isMastered ? 'checked' : ''} onchange="toggleMastered('${item.id}', this.checked)" />
+            Mark ${item.id} as mastered
+          </label>
+        </div>
+      </article>
+    `;
+  }).join('');
+  updateProgress();
+}
+
+function toggleQA(id) {
+  const card = document.querySelector(`.qa-card[data-qid="${id}"]`);
+  if (!card) return;
+  card.classList.toggle('collapsed');
+  const btn = card.querySelector('.qa-toggle');
+  btn.textContent = card.classList.contains('collapsed') ? 'Show ▾' : 'Hide ▴';
+}
+
+function toggleMastered(id, checked) {
+  if (checked) mastered[id] = true;
+  else delete mastered[id];
+  localStorage.setItem('zg557_aci_mastered', JSON.stringify(mastered));
+  renderQuestions();
+}
+
+function updateProgress() {
+  const count = Object.keys(mastered).length;
+  const pct = Math.round((count / QUESTIONS.length) * 100);
+  document.getElementById('sidebarProgressTxt').textContent = `${count} / ${QUESTIONS.length}`;
+  document.getElementById('sidebarProgressBar').style.width = `${pct}%`;
+  document.getElementById('heroProgress').textContent = `${pct}%`;
+}
+
+// ================= RENDER QUIZ =================
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = QUIZ.map((item, idx) => {
+    const picked = quizState[idx];
+    return `
+      <div class="quiz-q" data-search="${(item.q + ' ' + item.opts.join(' ') + ' ' + item.exp).toLowerCase()}">
+        <div style="font-weight:700;margin-bottom:10px;">${idx + 1}. ${item.q}</div>
+        ${item.opts.map((opt, oi) => {
+          let cls = 'quiz-opt';
+          if (picked !== undefined) {
+            if (oi === item.ans) cls += ' correct';
+            else if (oi === picked) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${picked !== undefined ? 'disabled' : ''} onclick="answerQuiz(${idx}, ${oi})"><strong>${String.fromCharCode(65+oi)}.</strong><span>${opt}</span></button>`;
+        }).join('')}
+        <div class="quiz-exp ${picked !== undefined ? 'show' : ''}">
+          <strong>${picked === item.ans ? '✅ Correct!' : '❌ Not quite.'}</strong> ${item.exp}
+        </div>
+      </div>
+    `;
+  }).join('');
+  updateQuizScore();
+}
+
+function answerQuiz(qIdx, optIdx) {
+  quizState[qIdx] = optIdx;
+  renderQuiz();
+}
+
+function updateQuizScore() {
+  const answered = Object.keys(quizState).length;
+  const correct = Object.entries(quizState).filter(([k, v]) => QUIZ[k].ans === v).length;
+  document.getElementById('quizScore').textContent = correct;
+  document.getElementById('quizAnswered').textContent = answered;
+}
+
+// ================= NAVIGATION =================
+function switchTab(tab, scrollTop = true) {
+  currentTab = tab;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('sec-' + tab);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('[data-tab]').forEach(el => {
+    const isMatch = el.getAttribute('data-tab') === tab ||
+      (el.classList.contains('bottom-btn') && el.getAttribute('data-tab') === 'u1' && ['u1','u2','u3','u4'].includes(tab));
+    el.classList.toggle('active', isMatch);
+  });
+
+  const activePill = document.querySelector(`.pill[data-tab="${tab}"]`);
+  if (activePill) activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+  closeSidebar();
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('backdrop');
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  backdrop.classList.remove('show');
+}
+document.getElementById('menuBtn').addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  backdrop.classList.toggle('show');
+});
+backdrop.addEventListener('click', closeSidebar);
+
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    clearSearchFilter();
+    switchTab(btn.getAttribute('data-tab'));
+  });
+});
+
+document.querySelectorAll('.toc-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    clearSearchFilter();
+    const tab = link.getAttribute('data-jump');
+    const href = link.getAttribute('href');
+    switchTab(tab, false);
+    setTimeout(() => {
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  });
+});
+
+document.querySelectorAll('#qFilters [data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.getAttribute('data-filter');
+    document.querySelectorAll('#qFilters [data-filter]').forEach(b => b.classList.remove('active-filter'));
+    btn.classList.add('active-filter');
+    renderQuestions();
+  });
+});
+
+document.getElementById('toggleAllBtn').addEventListener('click', function() {
+  allHidden = !allHidden;
+  this.textContent = allHidden ? '👁️ Show All Solutions' : '🙈 Self-Test Mode (Hide All)';
+  renderQuestions();
+});
+
+document.getElementById('resetQuizBtn').addEventListener('click', () => {
+  quizState = {};
+  renderQuiz();
+});
+
+// ================= GLOBAL SEARCH =================
+const searchInput = document.getElementById('searchInput');
+const clearSearchBtn = document.getElementById('clearSearch');
+const searchBanner = document.getElementById('searchBanner');
+const searchCount = document.getElementById('searchCount');
+
+function runSearch(q) {
+  const term = q.trim().toLowerCase();
+  clearSearchBtn.style.display = term ? 'block' : 'none';
+  if (!term) { clearSearchFilter(); return; }
+
+  document.querySelectorAll('.section').forEach(s => s.classList.add('active'));
+  let matches = 0;
+
+  document.querySelectorAll('.section .card, .qa-card, .quiz-q').forEach(el => {
+    const txt = (el.getAttribute('data-search') || el.textContent).toLowerCase();
+    const hit = txt.includes(term);
+    el.style.display = hit ? '' : 'none';
+    if (hit) {
+      matches++;
+      if (el.classList.contains('qa-card')) el.classList.remove('collapsed');
+    }
+  });
+  document.querySelector('.hero').style.display = 'none';
+  searchBanner.classList.add('show');
+  searchCount.textContent = `Search "${q.trim()}": ${matches} matching card(s) across all notes, sample papers & quizzes`;
+}
+
+function clearSearchFilter() {
+  if (!searchInput.value && !searchBanner.classList.contains('show')) return;
+  searchInput.value = '';
+  clearSearchBtn.style.display = 'none';
+  searchBanner.classList.remove('show');
+  document.querySelector('.hero').style.display = '';
+  document.querySelectorAll('.section .card, .qa-card, .quiz-q').forEach(el => el.style.display = '');
+  switchTab(currentTab, false);
+}
+
+searchInput.addEventListener('input', e => runSearch(e.target.value));
+clearSearchBtn.addEventListener('click', clearSearchFilter);
+document.getElementById('resetSearchBtn').addEventListener('click', clearSearchFilter);
+
+// ================= DARK MODE =================
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('zg557_aci_theme', theme);
+  themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+const savedTheme = localStorage.getItem('zg557_aci_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+setTheme(savedTheme);
+themeBtn.addEventListener('click', () => {
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+// ================= INTERACTIVE CALCULATORS =================
+function updateCalcs() {
+  // 1. A* Grid
+  const r1 = parseFloat(document.getElementById('cR1').value) || 0;
+  const c1 = parseFloat(document.getElementById('cC1').value) || 0;
+  const r2 = parseFloat(document.getElementById('cR2').value) || 0;
+  const c2 = parseFloat(document.getElementById('cC2').value) || 0;
+  const g  = parseFloat(document.getElementById('cG').value)  || 0;
+  const ex = parseFloat(document.getElementById('cExtra').value) || 0;
+  const manh = Math.abs(r1 - r2) + Math.abs(c1 - c2);
+  const h = manh + ex;
+  const f = g + h;
+  document.getElementById('outAstar').innerHTML =
+    `Manhattan = ${manh} | h(n) = ${h}\n<strong>f(n) = g + h = ${g} + ${h} = ${f}</strong>`;
+
+  // 2. ACO Pheromone
+  const tOld = parseFloat(document.getElementById('acoOld').value) || 0;
+  const rho  = parseFloat(document.getElementById('acoRho').value) || 0;
+  const Q    = parseFloat(document.getElementById('acoQ').value) || 0;
+  const cost = parseFloat(document.getElementById('acoCost').value) || 1;
+  const delta = Q / cost;
+  const tNew = (1 - rho) * tOld + delta;
+  document.getElementById('outAco').innerHTML =
+    `Δτ = ${delta.toFixed(4)} | Evap = ${((1-rho)*tOld).toFixed(4)}\n<strong>τ_new = ${tNew.toFixed(4)}</strong>`;
+
+  // 3. MCTS UCB1
+  const w  = parseFloat(document.getElementById('ucbW').value) || 0;
+  const ni = parseFloat(document.getElementById('ucbNi').value) || 0;
+  const N  = parseFloat(document.getElementById('ucbN').value) || 1;
+  const C  = parseFloat(document.getElementById('ucbC').value) || 1.414;
+  if (ni <= 0) {
+    document.getElementById('outUcb').innerHTML = `<strong>UCB1 = +∞ (Unvisited — pick immediately!)</strong>`;
+  } else {
+    const exploit = w / ni;
+    const explore = C * Math.sqrt(Math.log(N) / ni);
+    document.getElementById('outUcb').innerHTML =
+      `Exploit = ${exploit.toFixed(3)} | Explore = ${explore.toFixed(3)}\n<strong>UCB1 = ${(exploit + explore).toFixed(3)}</strong>`;
+  }
+}
+['cR1','cC1','cR2','cC2','cG','cExtra','acoOld','acoRho','acoQ','acoCost','ucbW','ucbNi','ucbN','ucbC'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateCalcs);
+});
+
+// ================= INIT =================
+renderQuestions();
+renderQuiz();
+updateCalcs();
+</script>
+</body>
+</html>
